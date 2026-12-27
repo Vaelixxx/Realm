@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- BASIC SETUP -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Register</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="register.css" />
+
+  <!-- ICONS -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <!-- JS -->
+  <script src="register.js" defer></script>
+</head>
+
+<body>
+  <main class="register-page">
+
+    <!-- REGISTER CARD -->
+    <section class="wrapper register-card" id="registerCard">
+      <form id="registerForm" novalidate onsubmit="return false;">
+        <div class="form-heading">
+          <p class="realm-label">JOIN THE COMMUNITY</p>
+          <h1>Create Account</h1>
+          <span>Verify your email first, then complete your account.</span>
+        </div>
+
+        <p class="form-message" id="formMessage"></p>
+
+        <!-- NAME -->
+        <div class="field-block">
+          <label for="nameInput">Name</label>
+
+          <div class="input-box">
+            <input
+              type="text"
+              id="nameInput"
+              placeholder="Your name"
+              maxlength="30"
+              autocomplete="name"
+              required
+            />
+            <i class="bx bx-user"></i>
+          </div>
+
+          <small class="field-message" id="nameMessage">
+            Name can be the same as other users.
+          </small>
+        </div>
+
+        <!-- USERNAME -->
+        <div class="field-block">
+          <label for="usernameInput">Username</label>
+
+          <div class="input-box">
+            <input
+              type="text"
+              id="usernameInput"
+              placeholder="Example: vaelix"
+              maxlength="20"
+              autocomplete="username"
+              required
+            />
+            <i class="bx bx-at"></i>
+          </div>
+
+          <small class="field-message" id="usernameMessage">
+            Username must be unique. Use letters, numbers, and underscore only.
+          </small>
+        </div>
+
+        <!-- EMAIL + SEND OTP -->
+        <div class="field-block">
+          <label for="emailInput">Email</label>
+
+          <div class="inline-field">
+            <div class="input-box">
+              <input
+                type="email"
+                id="emailInput"
+                placeholder="example@email.com"
+                autocomplete="email"
+                required
+              />
+              <i class="bx bx-envelope"></i>
+            </div>
+
+            <button
+              class="small-btn"
+              id="sendOtpButton"
+              type="button"
+              onclick="sendOtpFromRegisterPage(event); return false;"
+              disabled
+            >
+              Send OTP
+            </button>
+          </div>
+
+          <small class="field-message" id="emailMessage">
+            Enter a valid email, then send OTP.
+          </small>
+        </div>
+
+        <!-- OTP -->
+        <div class="field-block otp-section" id="otpSection">
+          <label for="otpInput">Email OTP</label>
+
+          <div class="inline-field">
+            <div class="input-box">
+              <input
+                type="text"
+                id="otpInput"
+                placeholder="Enter 6-digit OTP"
+                maxlength="6"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                disabled
+              />
+              <i class="bx bx-shield-quarter"></i>
+            </div>
+
+            <button
+              class="small-btn"
+              id="verifyOtpButton"
+              type="button"
+              onclick="verifyOtpFromRegisterPage(event); return false;"
+              disabled
+            >
+              Verify
+            </button>
+          </div>
+
+          <small class="field-message" id="otpMessage">
+            Send OTP first. For now, OTP appears in your backend terminal.
+          </small>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="field-block details-field">
+          <label for="passwordInput">Password</label>
+
+          <div class="input-box">
+            <input
+              type="password"
+              id="passwordInput"
+              placeholder="Create password"
+              autocomplete="new-password"
+              required
+              disabled
+            />
+            <button
+              class="password-toggle"
+              type="button"
+              data-toggle-password="passwordInput"
+              aria-label="Show password"
+            >
+              <i class="bx bx-show"></i>
+            </button>
+          </div>
+
+          <div class="password-rules" id="passwordRules">
+            <span data-rule="length">At least 8 characters</span>
+            <span data-rule="upper">One uppercase letter</span>
+            <span data-rule="lower">One lowercase letter</span>
+            <span data-rule="number">One number</span>
+            <span data-rule="special">One special character</span>
+          </div>
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="field-block details-field">
+          <label for="confirmPasswordInput">Confirm Password</label>
+
+          <div class="input-box">
+            <input
+              type="password"
+              id="confirmPasswordInput"
+              placeholder="Confirm password"
+              autocomplete="new-password"
+              required
+              disabled
+            />
+            <button
+              class="password-toggle"
+              type="button"
+              data-toggle-password="confirmPasswordInput"
+              aria-label="Show password"
+            >
+              <i class="bx bx-show"></i>
+            </button>
+          </div>
+
+          <small class="field-message" id="passwordMatchMessage">
+            Passwords must match.
+          </small>
+        </div>
+
+        <!-- DOB -->
+        <div class="field-block details-field">
+          <label for="dobInput">Date of Birth</label>
+
+          <div class="input-box">
+            <input
+              type="text"
+              id="dobInput"
+              placeholder="DD/MM/YYYY"
+              maxlength="10"
+              inputmode="numeric"
+              required
+              disabled
+            />
+            <i class="bx bx-calendar"></i>
+          </div>
+
+          <small class="field-message" id="dobMessage">
+            Verify email first, then enter DOB.
+          </small>
+        </div>
+
+        <!-- TERMS -->
+        <label class="check-row details-field">
+          <input type="checkbox" id="termsCheckbox" disabled />
+          <span>I agree to account rules and privacy terms.</span>
+        </label>
+
+        <!-- CREATE ACCOUNT -->
+        <button
+          type="button"
+          class="btn"
+          id="createAccountButton"
+          onclick="createAccountFromRegisterPage(event); return false;"
+          disabled
+        >
+          Create Account
+        </button>
+
+        <div class="register-link">
+          <p>Already have an account? <a href="../Login/login.html">Login</a></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- ONBOARDING CARD -->
+    <section class="wrapper onboarding-card hidden" id="onboardingCard">
+      <form id="onboardingForm" novalidate onsubmit="return false;">
+        <div class="form-heading">
+          <p class="realm-label">PROFILE SETUP</p>
+          <h1>Complete Your Profile</h1>
+          <span>Add your profile picture, banner, and small intro.</span>
+        </div>
+
+        <p class="form-message" id="onboardingMessage"></p>
+
+        <!-- BANNER PREVIEW -->
+        <div class="banner-upload-box">
+          <div class="banner-preview" id="bannerPreview">
+            <label for="bannerInput">
+              <i class="bx bx-image-add"></i>
+              <span>Upload Banner</span>
+            </label>
+          </div>
+
+          <input type="file" id="bannerInput" accept="image/*" hidden />
+        </div>
+
+        <!-- AVATAR PREVIEW -->
+        <div class="avatar-upload-box">
+          <div class="avatar-preview">
+            <img id="avatarPreview" src="../images/profile.jpg" alt="Profile preview" />
+            <label for="avatarInput" class="avatar-upload-btn">
+              <i class="bx bx-camera"></i>
+            </label>
+          </div>
+
+          <input type="file" id="avatarInput" accept="image/*" hidden />
+        </div>
+
+        <!-- DISPLAY NAME -->
+        <div class="field-block">
+          <label for="displayNameInput">Display Name</label>
+
+          <div class="input-box">
+            <input
+              type="text"
+              id="displayNameInput"
+              placeholder="Your display name"
+              maxlength="32"
+            />
+            <i class="bx bx-id-card"></i>
+          </div>
+        </div>
+
+        <!-- BIO -->
+        <div class="field-block">
+          <label for="bioInput">Bio</label>
+
+          <textarea
+            id="bioInput"
+            maxlength="180"
+            placeholder="Write something about yourself..."
+          ></textarea>
+
+          <small class="field-message" id="bioCounter">0 / 180</small>
+        </div>
+
+        <div class="onboarding-actions">
+          <button
+            class="secondary-btn"
+            id="skipOnboardingButton"
+            type="button"
+            onclick="skipOnboardingFromRegisterPage(event); return false;"
+          >
+            Skip for now
+          </button>
+
+          <button
+            class="btn"
+            id="finishOnboardingButton"
+            type="button"
+            onclick="finishOnboardingFromRegisterPage(event); return false;"
+          >
+            Finish Setup
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- BASIC PAGE SETUP -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>View Profile | REALM</title>
+
+  <!-- FONT AWESOME -->
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- GLOBAL THEME CSS -->
+  <link rel="stylesheet" href="../components/global-theme/global-theme.css" />
+
+  <!-- SHARED NAVBAR CSS -->
+  <link rel="stylesheet" href="../components/navigation-bar/navbar.css" />
+
+  <!-- VIEW PROFILE CSS -->
+  <link rel="stylesheet" href="./viewprofile.css" />
+</head>
+
+<body data-page="view-profile">
+
+  <!-- BACKGROUND GLOWS -->
+  <div class="page-glow glow-one"></div>
+  <div class="page-glow glow-two"></div>
+
+  <!-- SHARED NAVBAR -->
+  <div id="navbar-container" class="profile-navbar-container"></div>
+
+  <!-- VIEW PROFILE PAGE -->
+  <main class="profile-page" id="viewProfilePage">
+
+    <!-- LOADING STATE -->
+    <section class="profile-loading-card realm-view-glass" id="profileLoadingCard">
+      <div class="loader-orb">
+        <i class="fa-regular fa-user"></i>
+      </div>
+      <h1>Loading profile...</h1>
+      <p>Checking profile privacy and follow status.</p>
+    </section>
+
+    <!-- PROFILE HERO CARD -->
+    <section class="profile-hero-card" id="profileHeroCard" hidden>
+
+      <!-- COVER AREA -->
+      <div class="profile-cover" id="profileCover">
+        <div class="cover-gradient"></div>
+
+        <span class="profile-visibility-pill" id="profileVisibilityPill">
+          <i class="fa-solid fa-globe"></i>
+          <span>Public</span>
+        </span>
+      </div>
+
+      <!-- PROFILE MAIN INFO -->
+      <div class="profile-main-info">
+
+        <!-- PROFILE IMAGE -->
+        <div class="profile-avatar-wrap readonly-avatar-wrap">
+          <img
+            class="profile-avatar"
+            id="mainProfileImage"
+            src="../images/profile.jpg"
+            alt="Profile picture"
+          />
+        </div>
+
+        <!-- PROFILE TEXT -->
+        <div class="profile-text">
+          <h1 id="profileName">Username</h1>
+
+          <p class="profile-handle" id="profileHandle">
+            @username
+          </p>
+
+          <p class="profile-bio" id="profileBio">
+            Anime and manga explorer.
+          </p>
+        </div>
+
+        <!-- VIEW PROFILE ACTIONS -->
+        <div class="profile-actions view-profile-actions">
+          <button
+            class="follow-profile-btn"
+            id="followProfileButton"
+            type="button"
+          >
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Follow</span>
+          </button>
+
+          <button
+            class="message-profile-btn"
+            id="messageProfileButton"
+            type="button"
+          >
+            <i class="fa-regular fa-paper-plane"></i>
+            <span>Message</span>
+          </button>
+
+          <button
+            class="share-profile-btn"
+            id="shareProfileButton"
+            type="button"
+          >
+            <i class="fa-solid fa-share-nodes"></i>
+            <span>Share</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE LAYOUT -->
+    <section class="profile-layout" id="profileContentLayout" hidden>
+
+      <!-- LEFT SIDEBAR -->
+      <aside class="profile-sidebar">
+
+        <!-- STATS CARD -->
+        <div class="glass-card stats-card">
+          <h2>Stats</h2>
+
+          <div class="stats-grid">
+            <button class="stat-box" data-stat="posts" type="button">
+              <strong id="postCount">0</strong>
+              <span>Posts</span>
+            </button>
+
+            <button class="stat-box" data-stat="threads" type="button">
+              <strong id="threadCount">0</strong>
+              <span>Threads</span>
+            </button>
+
+            <button class="stat-box" data-stat="followers" type="button" id="followersStatBox">
+              <strong id="followersCount">—</strong>
+              <span>Followers</span>
+            </button>
+
+            <button class="stat-box" data-stat="following" type="button" id="followingStatBox">
+              <strong id="followingCount">—</strong>
+              <span>Following</span>
+            </button>
+
+            <button class="stat-box" data-stat="animeWatched" type="button">
+              <strong id="animeWatchedCount">0</strong>
+              <span>Anime Watched</span>
+            </button>
+
+            <button class="stat-box" data-stat="mangaRead" type="button">
+              <strong id="mangaReadCount">0</strong>
+              <span>Manga Read</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- DETAILS CARD -->
+        <div class="glass-card details-card">
+          <h2>Details</h2>
+
+          <div class="detail-row">
+            <span>Gender</span>
+            <strong id="profileGender">Not added</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Location</span>
+            <strong id="profileLocation">Not added</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Joined</span>
+            <strong id="profileJoined">2026</strong>
+          </div>
+
+          <div class="detail-row">
+            <span>Favourite Genre</span>
+            <strong id="profileGenre">Action Fantasy</strong>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- RIGHT CONTENT -->
+      <section class="profile-content">
+
+        <!-- LOCKED CONTENT -->
+        <article class="locked-profile-card" id="lockedProfileCard" hidden>
+          <div class="lock-orb">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+
+          <h2 id="lockedProfileTitle">This account is private</h2>
+          <p id="lockedProfileText">
+            Follow this user and wait for them to accept your request to see posts, threads, watchlist, and reviews.
+          </p>
+
+          <button class="follow-profile-btn lock-follow-btn" type="button" id="lockedFollowButton">
+            <i class="fa-solid fa-user-plus"></i>
+            <span>Follow</span>
+          </button>
+        </article>
+
+        <!-- PROFILE TABS -->
+        <div class="profile-tabs" id="profileTabs">
+          <button
+            class="profile-tab active-tab"
+            data-tab="posts"
+            type="button"
+          >
+            Posts
+          </button>
+
+          <button
+            class="profile-tab"
+            data-tab="threads"
+            type="button"
+          >
+            Threads
+          </button>
+
+          <button
+            class="profile-tab"
+            data-tab="watchlist"
+            type="button"
+          >
+            Watchlist
+          </button>
+
+          <button
+            class="profile-tab"
+            data-tab="reviews"
+            type="button"
+          >
+            Reviews
+          </button>
+        </div>
+
+        <!-- POSTS TAB -->
+        <div class="tab-panel active-panel" id="postsPanel">
+          <div class="cards-holder" id="postsHolder"></div>
+        </div>
+
+        <!-- THREADS TAB -->
+        <div class="tab-panel" id="threadsPanel">
+          <div class="cards-holder" id="threadsHolder"></div>
+        </div>
+
+        <!-- WATCHLIST TAB -->
+        <div class="tab-panel" id="watchlistPanel">
+
+          <!-- ANIME WATCHLIST -->
+          <section class="watchlist-section" id="animeWatchlistSection">
+            <div class="watchlist-section-header">
+              <div>
+                <h3>Anime</h3>
+                <p>Anime this user has saved.</p>
+              </div>
+
+              <span class="watchlist-total" id="animeTotalCount">0 Anime</span>
+            </div>
+
+            <div class="watchlist-status-grid">
+              <div class="watchlist-status-column">
+                <h4>Planning to Watch</h4>
+                <div class="watchlist-items" id="animePlanningToWatchList"></div>
+              </div>
+
+              <div class="watchlist-status-column">
+                <h4>Watching</h4>
+                <div class="watchlist-items" id="animeWatchingList"></div>
+              </div>
+
+              <div class="watchlist-status-column">
+                <h4>Completed</h4>
+                <div class="watchlist-items" id="animeCompletedList"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- MANGA WATCHLIST -->
+          <section class="watchlist-section" id="mangaWatchlistSection">
+            <div class="watchlist-section-header">
+              <div>
+                <h3>Manga</h3>
+                <p>Manga this user has saved.</p>
+              </div>
+
+              <span class="watchlist-total" id="mangaTotalCount">0 Manga</span>
+            </div>
+
+            <div class="watchlist-status-grid">
+              <div class="watchlist-status-column">
+                <h4>Planning to Read</h4>
+                <div class="watchlist-items" id="mangaPlanningToReadList"></div>
+              </div>
+
+              <div class="watchlist-status-column">
+                <h4>Reading</h4>
+                <div class="watchlist-items" id="mangaReadingList"></div>
+              </div>
+
+              <div class="watchlist-status-column">
+                <h4>Read</h4>
+                <div class="watchlist-items" id="mangaReadList"></div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- REVIEWS TAB -->
+        <div class="tab-panel" id="reviewsPanel">
+          <div class="reviews-holder" id="profileReviewsHolder"></div>
+        </div>
+
+      </section>
+    </section>
+  </main>
+
+  <!-- USER LIST MODAL -->
+  <section class="profile-modal" id="userListModal" aria-hidden="true">
+    <article class="modal-box user-list-box">
+      <button class="modal-close" id="closeUserListModalButton" type="button">×</button>
+      <p class="modal-label" id="userListLabel">USERS</p>
+      <h2 id="userListTitle">Users</h2>
+      <div class="user-list-scroll" id="userListScroll"></div>
+    </article>
+  </section>
+
+  <!-- UNFOLLOW CONFIRM MODAL -->
+  <section class="profile-modal" id="unfollowConfirmModal" aria-hidden="true">
+    <article class="modal-box unfollow-confirm-box">
+      <button class="modal-close" id="closeUnfollowModalButton" type="button">×</button>
+
+      <p class="modal-label">UNFOLLOW</p>
+      <h2 id="unfollowModalTitle">Unfollow this user?</h2>
+      <p class="unfollow-modal-text" id="unfollowModalText">
+        You will stop following this profile. If the account is private, you may lose access to their private content.
+      </p>
+
+      <div class="unfollow-modal-actions">
+        <button class="modal-cancel-btn" id="cancelUnfollowButton" type="button">
+          Cancel
+        </button>
+
+        <button class="modal-unfollow-btn" id="confirmUnfollowButton" type="button">
+          Unfollow
+        </button>
+      </div>
+    </article>
+  </section>
+
+  <!-- TOAST -->
+  <div class="view-profile-toast" id="viewProfileToast">Done</div>
+
+  <!-- AUTH GUARD -->
+  <script src="../components/auth-guard/auth-guard.js"></script>
+
+  <!-- GLOBAL THEME JS -->
+  <script src="../components/global-theme/global-theme.js"></script>
+
+  <!-- SHARED NAVBAR JS -->
+  <script src="../components/navigation-bar/navbar.js"></script>
+
+  <!-- VIEW PROFILE JS -->
+  <script src="./viewprofile.js"></script>
+</body>
+</html>

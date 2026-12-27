@@ -1,0 +1,853 @@
+/* ================================
+   REALM GLOBAL THEME SYSTEM
+   Add this CSS to every page
+================================ */
+
+:root {
+  --realm-page-bg: #050508;
+  --realm-text: #ffffff;
+  --realm-soft: rgba(255, 255, 255, 0.74);
+  --realm-muted: rgba(255, 255, 255, 0.54);
+
+  --realm-accent: #9b5cff;
+  --realm-accent-rgb: 155, 92, 255;
+  --realm-accent-soft: rgba(var(--realm-accent-rgb), 0.24);
+  --realm-accent-mid: rgba(var(--realm-accent-rgb), 0.42);
+  --realm-accent-strong: rgba(var(--realm-accent-rgb), 0.72);
+
+  --realm-tab-color: var(--realm-accent);
+  --realm-tab-rgb: var(--realm-accent-rgb);
+  --realm-tab-soft: rgba(var(--realm-tab-rgb), 0.22);
+  --realm-tab-mid: rgba(var(--realm-tab-rgb), 0.45);
+  --realm-tab-strong: rgba(var(--realm-tab-rgb), 0.75);
+
+  --realm-glass: rgba(10, 10, 18, 0.56);
+  --realm-panel: rgba(255, 255, 255, 0.045);
+  --realm-panel-light: rgba(255, 255, 255, 0.075);
+
+  --realm-border: rgba(255, 255, 255, 0.13);
+  --realm-border-bright: rgba(255, 255, 255, 0.36);
+
+  --realm-blur: 22px;
+  --realm-radius: 28px;
+  --realm-radius-small: calc(var(--realm-radius) * 0.58);
+  --realm-radius-large: calc(var(--realm-radius) * 1.35);
+
+  --realm-font-scale: 1rem;
+  --realm-gap: 20px;
+  --realm-glow-size: 28px;
+  --realm-glow-opacity: 0.65;
+
+  --realm-card-opacity: 0.68;
+  --realm-custom-card-bg: rgba(10, 10, 18, 0.56);
+  --realm-custom-card-border: rgba(255, 255, 255, 0.13);
+  --realm-custom-card-shadow: 0 24px 74px rgba(0, 0, 0, 0.42);
+  --realm-custom-card-gradient: linear-gradient(135deg, #9b5cff, #050508);
+
+  --realm-global-bg-image: linear-gradient(135deg, #050508, #11111d);
+  --realm-theme-overlay:
+    radial-gradient(circle at 12% 8%, var(--realm-accent-soft), transparent 30%),
+    radial-gradient(circle at 86% 16%, rgba(255, 255, 255, 0.08), transparent 24%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.9));
+}
+
+/* ================================
+   GLOBAL PAGE BACKGROUND
+================================ */
+
+html {
+  min-height: 100%;
+  background: var(--realm-page-bg) !important;
+}
+
+body.realm-theme-loaded {
+  min-height: 100vh !important;
+  color: var(--realm-text) !important;
+  font-size: var(--realm-font-scale) !important;
+
+  background-color: var(--realm-page-bg) !important;
+  background-image:
+    var(--realm-theme-overlay),
+    var(--realm-global-bg-image) !important;
+  background-size: cover, cover !important;
+  background-position: center, center !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-attachment: fixed, fixed !important;
+}
+
+body.realm-theme-loaded::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+
+  background-image: var(--realm-global-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+body.realm-theme-loaded::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+
+  background: var(--realm-theme-overlay);
+}
+
+/* ================================
+   ANIMATION OFF
+================================ */
+
+body.animations-off *,
+body.animations-off *::before,
+body.animations-off *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* ================================
+   GLOBAL GLASS / PANELS / CARDS
+================================ */
+
+.realm-glass,
+.glass,
+.card,
+.panel,
+.custom-card,
+.glass-card,
+.post-card,
+.thread-card,
+.anime-card,
+.manga-card,
+.profile-card,
+.settings-card,
+.message-card,
+.chat-card,
+.dm-card,
+.profile-post-card,
+.watchlist-card,
+.watchlist-section,
+.profile-tabs,
+.filter-panel,
+.weekly-calendar-section,
+.search-results-panel,
+.details-modal-box,
+.details-glass-card,
+.details-hero,
+.modal-box,
+.stats-popup-box,
+.side-card,
+.left-sidebar,
+.right-sidebar,
+.thread-composer,
+.post-composer,
+.comment-box,
+.replies-box,
+.message-panel,
+.conversation-panel,
+.settings-panel,
+.support-card {
+  background: var(--realm-custom-card-bg) !important;
+  border-color: var(--realm-custom-card-border) !important;
+  box-shadow: var(--realm-custom-card-shadow) !important;
+
+  backdrop-filter: blur(var(--realm-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--realm-blur)) !important;
+}
+
+/* Keep image-heavy cards usable */
+.anime-card,
+.manga-card {
+  background-color: var(--realm-custom-card-bg) !important;
+}
+
+/* Inner cards should also receive the theme */
+.review-card,
+.character-card,
+.staff-card,
+.author-card,
+.info-card,
+.stat-card,
+.details-stat,
+.schedule-item,
+.community-row,
+.suggestion-row,
+.trend-row,
+.reply-item,
+.comment-item,
+.saved-bg-card,
+.theme-preset-card {
+  background: var(--realm-custom-card-bg) !important;
+  border-color: var(--realm-custom-card-border) !important;
+  box-shadow: var(--realm-custom-card-shadow) !important;
+}
+
+/* ================================
+   GLOBAL RADIUS
+================================ */
+
+.realm-glass,
+.glass,
+.card,
+.panel,
+.post-card,
+.thread-card,
+.anime-card,
+.manga-card,
+.profile-card,
+.settings-card,
+.message-card,
+.custom-card,
+.glass-card,
+.profile-post-card,
+.watchlist-section,
+.profile-tabs,
+.filter-panel,
+.weekly-calendar-section,
+.search-results-panel,
+.details-modal-box,
+.modal-box,
+.stats-popup-box,
+.profile-hero-card,
+.hero-section,
+.side-card,
+.left-sidebar,
+.right-sidebar,
+.thread-composer,
+.post-composer,
+message-panel,
+.conversation-panel {
+  border-radius: var(--realm-radius) !important;
+}
+
+.watchlist-card,
+.details-glass-card,
+.details-hero,
+.review-card,
+.character-card,
+.staff-card,
+.author-card,
+.profile-cover,
+.background-preview,
+.preview-info,
+.preview-poster,
+.option-btn,
+.color-picker-box,
+.details-stat,
+.schedule-item,
+.community-row,
+.suggestion-row,
+.reply-item,
+.comment-item {
+  border-radius: var(--realm-radius-small) !important;
+}
+
+button,
+.primary-btn,
+.secondary-btn,
+.danger-btn,
+.watch-btn,
+.info-btn,
+.save-btn,
+.submit-btn,
+.login-btn,
+.register-btn,
+.follow-btn,
+.add-btn,
+.filter-btn,
+.profile-tab,
+.details-tab,
+.details-status-btn,
+.user-save-btn,
+.search-load-more-btn,
+.retry-btn,
+.action-btn,
+.thread-filter-btn,
+.post-filter-btn {
+  border-radius: 999px !important;
+}
+
+/* ================================
+   GLOBAL ACCENT BUTTONS
+================================ */
+
+.primary-btn,
+.watch-btn,
+.save-btn,
+.submit-btn,
+.login-btn,
+.register-btn,
+.follow-btn,
+.add-btn,
+.action-btn.primary,
+.edit-profile-btn,
+.save-profile-btn,
+.user-save-btn,
+.publish-thread-btn,
+.publish-post-btn,
+.new-thread-btn,
+.new-post-btn {
+  background: var(--realm-accent) !important;
+  border-color: var(--realm-accent) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 var(--realm-glow-size) var(--realm-accent-soft) !important;
+}
+
+.primary-btn:hover,
+.watch-btn:hover,
+.save-btn:hover,
+.submit-btn:hover,
+.login-btn:hover,
+.register-btn:hover,
+.follow-btn:hover,
+.add-btn:hover,
+.action-btn.primary:hover,
+.edit-profile-btn:hover,
+.save-profile-btn:hover,
+.user-save-btn:hover,
+.publish-thread-btn:hover,
+.publish-post-btn:hover,
+.new-thread-btn:hover,
+.new-post-btn:hover {
+  box-shadow: 0 0 calc(var(--realm-glow-size) * 1.25) var(--realm-accent-strong) !important;
+}
+
+/* ================================
+   GLOBAL ACTIVE TAB COLORS
+================================ */
+
+:is(
+  .tab-btn,
+  .tabs button,
+  .profile-tab,
+  .watchlist-tab,
+  .anime-tab,
+  .manga-tab,
+  .post-tab,
+  .thread-tab,
+  .filter-tab,
+  .category-tab,
+  .nav-tab,
+  .option-tab,
+  .tab-button,
+  .details-tab,
+  .filter-option,
+  .option-btn,
+  .thread-filter-btn,
+  .post-filter-btn,
+  [role="tab"]
+).active,
+:is(
+  .tab-btn,
+  .tabs button,
+  .profile-tab,
+  .watchlist-tab,
+  .anime-tab,
+  .manga-tab,
+  .post-tab,
+  .thread-tab,
+  .filter-tab,
+  .category-tab,
+  .nav-tab,
+  .option-tab,
+  .tab-button,
+  .details-tab,
+  .filter-option,
+  .option-btn,
+  .thread-filter-btn,
+  .post-filter-btn,
+  [role="tab"]
+).active-tab,
+:is(
+  .tab-btn,
+  .tabs button,
+  .profile-tab,
+  .watchlist-tab,
+  .anime-tab,
+  .manga-tab,
+  .post-tab,
+  .thread-tab,
+  .filter-tab,
+  .category-tab,
+  .nav-tab,
+  .option-tab,
+  .tab-button,
+  .details-tab,
+  .filter-option,
+  .option-btn,
+  .thread-filter-btn,
+  .post-filter-btn,
+  [role="tab"]
+).active-details-tab,
+:is(
+  .tab-btn,
+  .tabs button,
+  .profile-tab,
+  .watchlist-tab,
+  .anime-tab,
+  .manga-tab,
+  .post-tab,
+  .thread-tab,
+  .filter-tab,
+  .category-tab,
+  .nav-tab,
+  .option-tab,
+  .tab-button,
+  .details-tab,
+  .filter-option,
+  .option-btn,
+  .thread-filter-btn,
+  .post-filter-btn,
+  [role="tab"]
+).active-filter,
+:is(
+  .tab-btn,
+  .tabs button,
+  .profile-tab,
+  .watchlist-tab,
+  .anime-tab,
+  .manga-tab,
+  .post-tab,
+  .thread-tab,
+  .filter-tab,
+  .category-tab,
+  .nav-tab,
+  .option-tab,
+  .tab-button,
+  .details-tab,
+  .filter-option,
+  .option-btn,
+  .thread-filter-btn,
+  .post-filter-btn,
+  [role="tab"]
+).active-sidebar-link,
+:is(
+  .tab-btn,
+  .tabs button,
+  .profile-tab,
+  .watchlist-tab,
+  .anime-tab,
+  .manga-tab,
+  .post-tab,
+  .thread-tab,
+  .filter-tab,
+  .category-tab,
+  .nav-tab,
+  .option-tab,
+  .tab-button,
+  .details-tab,
+  .filter-option,
+  .option-btn,
+  .thread-filter-btn,
+  .post-filter-btn,
+  [role="tab"]
+)[aria-selected="true"] {
+  background: var(--realm-tab-soft) !important;
+  border-color: var(--realm-tab-color) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 var(--realm-glow-size) var(--realm-tab-soft) !important;
+}
+
+.details-status-btn.active-status,
+.details-status-btn.active,
+.status-btn.active,
+.status-btn.active-status {
+  background: var(--realm-tab-color) !important;
+  border-color: var(--realm-tab-color) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 var(--realm-glow-size) var(--realm-tab-soft) !important;
+}
+
+/* ================================
+   NAV / LINKS / FORMS
+================================ */
+
+.nav-links a.active,
+.nav-links a:hover,
+.realm-label,
+.eyebrow {
+  color: var(--realm-accent) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--realm-accent) !important;
+  box-shadow: 0 0 0 3px var(--realm-accent-soft) !important;
+}
+
+/* ================================
+   THEME MODES
+================================ */
+
+body[data-page-theme="dark"] {
+  --realm-page-bg: #050508;
+  --realm-panel: rgba(255, 255, 255, 0.045);
+  --realm-panel-light: rgba(255, 255, 255, 0.075);
+  --realm-theme-overlay:
+    radial-gradient(circle at 12% 8%, var(--realm-accent-soft), transparent 30%),
+    radial-gradient(circle at 86% 16%, rgba(255, 255, 255, 0.08), transparent 24%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0.9));
+}
+
+body[data-page-theme="midnight"] {
+  --realm-page-bg: #061226;
+  --realm-panel: rgba(255, 255, 255, 0.04);
+  --realm-panel-light: rgba(255, 255, 255, 0.07);
+  --realm-theme-overlay:
+    radial-gradient(circle at 16% 10%, rgba(47, 140, 255, 0.2), transparent 34%),
+    radial-gradient(circle at 90% 0%, rgba(var(--realm-accent-rgb), 0.15), transparent 28%),
+    linear-gradient(to bottom, rgba(1, 8, 24, 0.3), rgba(1, 8, 24, 0.95));
+}
+
+body[data-page-theme="void"] {
+  --realm-page-bg: #000000;
+  --realm-panel: rgba(255, 255, 255, 0.035);
+  --realm-panel-light: rgba(255, 255, 255, 0.06);
+  --realm-theme-overlay:
+    radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.08), transparent 32%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.96));
+}
+
+/* ================================
+   GLOW MODES
+================================ */
+
+body[data-glow="soft"] {
+  --realm-glow-size: 12px;
+  --realm-glow-opacity: 0.28;
+}
+
+body[data-glow="normal"] {
+  --realm-glow-size: 32px;
+  --realm-glow-opacity: 0.62;
+}
+
+body[data-glow="neon"] {
+  --realm-glow-size: 56px;
+  --realm-glow-opacity: 0.95;
+}
+
+body[data-glow="neon"] :is(
+  .realm-glass,
+  .glass,
+  .card,
+  .custom-card,
+  .anime-card,
+  .manga-card,
+  .post-card,
+  .thread-card,
+  .glass-card,
+  .details-modal-box,
+  .details-glass-card
+) {
+  box-shadow:
+    var(--realm-custom-card-shadow),
+    0 0 42px var(--realm-accent-soft),
+    0 0 82px var(--realm-accent-soft) !important;
+}
+
+/* ================================
+   BLUR MODES
+================================ */
+
+body[data-blur="low"] {
+  --realm-blur: 8px;
+}
+
+body[data-blur="medium"] {
+  --realm-blur: 22px;
+}
+
+body[data-blur="high"] {
+  --realm-blur: 38px;
+}
+
+/* ================================
+   CARD STYLE
+================================ */
+
+body[data-card-style="glass"] {
+  --realm-card-opacity: 0.68;
+}
+
+body[data-card-style="solid"] {
+  --realm-card-opacity: 0.96;
+}
+
+body[data-card-style="compact"] {
+  --realm-card-opacity: 0.72;
+}
+
+body[data-card-style="compact"] :is(
+  .custom-card,
+  .glass-card,
+  .profile-post-card,
+  .watchlist-section,
+  .post-card,
+  .thread-card,
+  .settings-card,
+  .message-card
+) {
+  padding: 18px !important;
+}
+
+/* ================================
+   CARD EFFECTS
+================================ */
+
+body[data-card-effect="flat"] {
+  --realm-custom-card-shadow: none;
+}
+
+body[data-card-effect="soft-shadow"] {
+  --realm-custom-card-shadow: 0 16px 42px rgba(0, 0, 0, 0.26);
+}
+
+body[data-card-effect="strong-shadow"] {
+  --realm-custom-card-shadow: 0 28px 80px rgba(0, 0, 0, 0.62);
+}
+
+body[data-card-effect="glow"] {
+  --realm-custom-card-shadow:
+    0 0 34px var(--realm-accent-soft),
+    0 26px 72px rgba(0, 0, 0, 0.42);
+}
+
+body[data-card-effect="neon-border"] {
+  --realm-custom-card-border: var(--realm-accent-mid);
+  --realm-custom-card-shadow:
+    0 0 0 1px var(--realm-accent-mid) inset,
+    0 0 34px var(--realm-accent-soft),
+    0 26px 72px rgba(0, 0, 0, 0.42);
+}
+
+body[data-card-effect="frosted"] {
+  --realm-card-opacity: 0.18;
+}
+
+body[data-card-effect="frosted"] :is(
+  .realm-glass,
+  .glass,
+  .card,
+  .panel,
+  .custom-card,
+  .glass-card,
+  .post-card,
+  .thread-card,
+  .anime-card,
+  .manga-card,
+  .profile-card,
+  .settings-card,
+  .message-card,
+  .details-modal-box,
+  .details-glass-card
+) {
+  backdrop-filter: blur(calc(var(--realm-blur) + 10px)) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(calc(var(--realm-blur) + 10px)) saturate(1.2) !important;
+}
+
+body[data-card-effect="gradient"] {
+  --realm-custom-card-bg: var(--realm-custom-card-gradient);
+}
+
+/* ================================
+   RADIUS
+================================ */
+
+body[data-radius="sharp"] {
+  --realm-radius: 12px;
+}
+
+body[data-radius="smooth"] {
+  --realm-radius: 28px;
+}
+
+body[data-radius="round"] {
+  --realm-radius: 40px;
+}
+
+/* ================================
+   FONT
+================================ */
+
+body[data-font-size="small"] {
+  --realm-font-scale: 0.92rem;
+}
+
+body[data-font-size="default"] {
+  --realm-font-scale: 1rem;
+}
+
+body[data-font-size="large"] {
+  --realm-font-scale: 1.1rem;
+}
+
+/* ================================
+   DENSITY
+================================ */
+
+body[data-density="compact"] {
+  --realm-gap: 14px;
+}
+
+body[data-density="comfortable"] {
+  --realm-gap: 20px;
+}
+
+body[data-density="relaxed"] {
+  --realm-gap: 30px;
+}
+
+/* ================================
+   LAYOUT HOOKS
+================================ */
+
+body[data-layout="grid"] {
+  --realm-layout-mode: grid;
+}
+
+body[data-layout="list"] {
+  --realm-layout-mode: list;
+}
+
+body[data-layout="cinematic"] {
+  --realm-layout-mode: cinematic;
+}
+
+/* List mode affects common grids/rows */
+body[data-layout="list"] :is(
+  .anime-row,
+  .manga-row,
+  .posts-list,
+  .threads-list,
+  .watchlist-grid,
+  .content-grid,
+  .created-posts-list,
+  .created-threads-list
+) {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: var(--realm-gap) !important;
+}
+
+body[data-layout="list"] :is(
+  .post-card,
+  .thread-card,
+  .watchlist-card,
+  .settings-card,
+  .message-card
+) {
+  width: 100% !important;
+}
+
+/* Cinematic mode makes major cards wider and more poster-like */
+body[data-layout="cinematic"] :is(
+  .post-card,
+  .thread-card,
+  .details-modal-box,
+  .profile-card,
+  .settings-card,
+  .message-card
+) {
+  min-height: 320px;
+}
+
+body[data-layout="cinematic"] :is(.anime-card, .manga-card) {
+  width: 245px !important;
+  min-width: 245px !important;
+  height: 360px !important;
+}
+
+/* ================================
+   FINAL FORCE APPLY
+   This makes card color actually apply everywhere
+================================ */
+
+body.realm-theme-loaded :is(
+  .realm-glass,
+  .glass,
+  .card,
+  .panel,
+  .custom-card,
+  .glass-card,
+  .post-card,
+  .thread-card,
+  .profile-card,
+  .settings-card,
+  .message-card,
+  .chat-card,
+  .dm-card,
+  .profile-post-card,
+  .watchlist-card,
+  .watchlist-section,
+  .profile-tabs,
+  .filter-panel,
+  .weekly-calendar-section,
+  .search-results-panel,
+  .details-modal-box,
+  .details-glass-card,
+  .modal-box,
+  .stats-popup-box,
+  .side-card,
+  .left-sidebar,
+  .right-sidebar,
+  .thread-composer,
+  .post-composer,
+  .comment-box,
+  .replies-box,
+  .message-panel,
+  .conversation-panel,
+  .settings-panel,
+  .support-card
+) {
+  background: var(--realm-custom-card-bg) !important;
+  border-color: var(--realm-custom-card-border) !important;
+  box-shadow: var(--realm-custom-card-shadow) !important;
+}
+
+body.realm-theme-loaded[data-card-effect="gradient"] :is(
+  .realm-glass,
+  .glass,
+  .card,
+  .panel,
+  .custom-card,
+  .glass-card,
+  .post-card,
+  .thread-card,
+  .profile-card,
+  .settings-card,
+  .message-card,
+  .details-modal-box,
+  .details-glass-card,
+  .side-card,
+  .thread-composer,
+  .post-composer
+) {
+  background: var(--realm-custom-card-gradient) !important;
+}
+
+body.realm-theme-loaded[data-card-effect="neon-border"] :is(
+  .realm-glass,
+  .glass,
+  .card,
+  .panel,
+  .custom-card,
+  .glass-card,
+  .post-card,
+  .thread-card,
+  .anime-card,
+  .manga-card,
+  .profile-card,
+  .settings-card,
+  .message-card,
+  .details-modal-box,
+  .details-glass-card
+) {
+  border-color: var(--realm-accent) !important;
+}

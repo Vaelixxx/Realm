@@ -1,0 +1,590 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+/* ================================
+   BASE
+================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+:root {
+  --realm-bg: #050508;
+  --realm-text: #ffffff;
+  --realm-soft: rgba(255, 255, 255, 0.72);
+  --realm-muted: rgba(255, 255, 255, 0.5);
+  --realm-glass: rgba(10, 10, 18, 0.58);
+  --realm-border: rgba(255, 255, 255, 0.16);
+  --realm-accent: #9b5cff;
+  --realm-accent-soft: rgba(155, 92, 255, 0.25);
+  --realm-danger: #ff4268;
+  --realm-success: #28d17c;
+  --realm-warning: #ffbd4a;
+}
+
+body {
+  min-height: 100vh;
+  padding: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--realm-text);
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.7)),
+    url("../images/login-page-background.jpg") no-repeat center / cover;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+input,
+textarea {
+  outline: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ================================
+   PAGE / CARD
+================================ */
+
+.register-page {
+  width: 100%;
+  min-height: calc(100vh - 44px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wrapper {
+  width: min(460px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+
+  padding: 30px;
+
+  border-radius: 26px;
+  border: 1.5px solid var(--realm-border);
+
+  background: var(--realm-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 25px 90px rgba(0, 0, 0, 0.48),
+    0 0 40px var(--realm-accent-soft);
+}
+
+.wrapper::-webkit-scrollbar {
+  width: 8px;
+}
+
+.wrapper::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ================================
+   HEADING
+================================ */
+
+.form-heading {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.realm-label {
+  color: var(--realm-accent);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.form-heading h1 {
+  margin-top: 7px;
+  color: #fff;
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.form-heading span {
+  display: block;
+  margin-top: 10px;
+
+  color: var(--realm-soft);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* ================================
+   MESSAGES
+================================ */
+
+.form-message {
+  display: none;
+
+  margin-bottom: 16px;
+  padding: 11px 13px;
+
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+
+  color: var(--realm-soft);
+  background: rgba(255, 255, 255, 0.07);
+
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.form-message.show {
+  display: block;
+}
+
+.form-message.error {
+  color: #fff;
+  background: rgba(255, 66, 104, 0.16);
+  border-color: rgba(255, 66, 104, 0.38);
+}
+
+.form-message.success {
+  color: #fff;
+  background: rgba(40, 209, 124, 0.15);
+  border-color: rgba(40, 209, 124, 0.38);
+}
+
+.field-message {
+  display: block;
+  margin-top: 8px;
+
+  color: var(--realm-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.field-message.error {
+  color: #ff8aa0;
+}
+
+.field-message.success {
+  color: #7affb5;
+}
+
+.field-message.warning {
+  color: #ffd27a;
+}
+
+/* ================================
+   FIELDS
+================================ */
+
+.field-block {
+  margin: 17px 0;
+}
+
+.field-block label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: var(--realm-soft);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.input-box {
+  position: relative;
+  width: 100%;
+  height: 50px;
+}
+
+.input-box input {
+  width: 100%;
+  height: 100%;
+
+  padding: 0 48px 0 18px;
+
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+
+  color: #fff;
+  background: rgba(0, 0, 0, 0.28);
+
+  font-size: 0.95rem;
+  transition: 0.22s ease;
+}
+
+.input-box input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.input-box input:focus,
+textarea:focus {
+  border-color: var(--realm-accent);
+  box-shadow: 0 0 20px var(--realm-accent-soft);
+}
+
+.input-box i {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+
+  transform: translateY(-50%);
+
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 20px;
+}
+
+.input-box.valid input {
+  border-color: rgba(40, 209, 124, 0.75);
+}
+
+.input-box.invalid input {
+  border-color: rgba(255, 66, 104, 0.82);
+}
+
+/* ================================
+   INLINE FIELD
+================================ */
+
+.inline-field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: start;
+}
+
+.small-btn {
+  height: 50px;
+  min-width: 104px;
+  padding: 0 14px;
+
+  border-radius: 999px;
+
+  color: #fff;
+  background: var(--realm-accent);
+
+  font-size: 0.82rem;
+  font-weight: 900;
+
+  transition: 0.22s ease;
+}
+
+.small-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px var(--realm-accent-soft);
+}
+
+.small-btn:disabled,
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* ================================
+   PASSWORD
+================================ */
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+
+  width: 34px;
+  height: 34px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+
+  transform: translateY(-50%);
+}
+
+.password-toggle i {
+  position: static;
+  transform: none;
+}
+
+.password-rules {
+  display: grid;
+  gap: 6px;
+
+  margin-top: 10px;
+  padding: 12px;
+
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.password-rules span {
+  color: var(--realm-muted);
+  font-size: 0.77rem;
+}
+
+.password-rules span::before {
+  content: "•";
+  margin-right: 7px;
+}
+
+.password-rules span.valid {
+  color: #7affb5;
+}
+
+.password-rules span.valid::before {
+  content: "✓";
+}
+
+/* ================================
+   CHECKBOX
+================================ */
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  margin: 18px 0;
+
+  color: var(--realm-soft);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.check-row input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+
+  accent-color: var(--realm-accent);
+}
+
+/* ================================
+   BUTTONS / LINKS
+================================ */
+
+.btn,
+.secondary-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 18px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 999px;
+
+  font-size: 0.95rem;
+  font-weight: 900;
+
+  transition: 0.22s ease;
+}
+
+.btn {
+  color: #fff;
+  background: var(--realm-accent);
+  box-shadow: 0 0 24px var(--realm-accent-soft);
+}
+
+.secondary-btn {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn:hover:not(:disabled),
+.secondary-btn:hover {
+  transform: translateY(-2px);
+}
+
+.register-link {
+  margin-top: 18px;
+  text-align: center;
+
+  color: var(--realm-soft);
+  font-size: 0.88rem;
+}
+
+.register-link a {
+  color: #fff;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+/* ================================
+   ONBOARDING
+================================ */
+
+.onboarding-card {
+  width: min(560px, 100%);
+}
+
+.banner-upload-box {
+  margin-bottom: 0;
+}
+
+.banner-preview {
+  height: 155px;
+
+  position: relative;
+  overflow: hidden;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 22px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.22);
+
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent),
+    radial-gradient(circle at 25% 20%, var(--realm-accent-soft), transparent 40%),
+    rgba(255, 255, 255, 0.06);
+
+  background-size: cover;
+  background-position: center;
+}
+
+.banner-preview label {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+
+  color: #fff;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.banner-preview i {
+  font-size: 28px;
+}
+
+.avatar-upload-box {
+  display: flex;
+  justify-content: center;
+  margin-top: -48px;
+  margin-bottom: 12px;
+}
+
+.avatar-preview {
+  width: 104px;
+  height: 104px;
+
+  position: relative;
+
+  border-radius: 50%;
+  padding: 4px;
+
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.avatar-preview img {
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-upload-btn {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+
+  width: 34px;
+  height: 34px;
+
+  display: grid !important;
+  place-items: center;
+
+  border-radius: 50%;
+  background: var(--realm-accent);
+  color: #fff;
+
+  cursor: pointer;
+  box-shadow: 0 0 18px var(--realm-accent-soft);
+}
+
+.avatar-upload-btn i {
+  font-size: 18px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 105px;
+  resize: vertical;
+
+  padding: 14px 16px;
+
+  border-radius: 20px;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+
+  color: #fff;
+  background: rgba(0, 0, 0, 0.28);
+
+  line-height: 1.55;
+}
+
+.onboarding-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 560px) {
+  body {
+    padding: 14px;
+  }
+
+  .wrapper {
+    padding: 24px 18px;
+    border-radius: 22px;
+  }
+
+  .form-heading h1 {
+    font-size: 1.9rem;
+  }
+
+  .inline-field,
+  .onboarding-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .small-btn {
+    width: 100%;
+  }
+
+  .banner-preview {
+    height: 135px;
+  }
+}

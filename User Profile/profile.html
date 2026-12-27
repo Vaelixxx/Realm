@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- BASIC PAGE SETUP -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Realm — Profile</title>
+
+  <!-- GLOBAL THEME CSS -->
+  <link rel="stylesheet" href="../components/global-theme/global-theme.css" />
+
+  <!-- SHARED NAVBAR CSS -->
+  <link rel="stylesheet" href="../components/navigation-bar/navbar.css" />
+
+  <!-- PROFILE CSS -->
+  <link rel="stylesheet" href="profile.css" />
+
+
+</head>
+
+<body>
+
+  <!-- BACKGROUND GLOWS -->
+  <div class="page-glow glow-one"></div>
+  <div class="page-glow glow-two"></div>
+
+  <!-- SHARED NAVBAR -->
+  <div id="navbar-container" class="profile-navbar-container"></div>
+
+  <!-- MAIN PROFILE PAGE -->
+  <main class="profile-page">
+
+    <!-- PROFILE HERO CARD -->
+    <section class="profile-hero-card">
+
+      <!-- COVER AREA -->
+      <div class="profile-cover" id="profileCover">
+        <div class="cover-gradient"></div>
+
+        <button
+          class="change-banner-btn"
+          id="changeBannerButton"
+          type="button"
+          aria-label="Change profile banner"
+          data-i18n="profile.changeBanner"
+        >
+          Change Banner
+        </button>
+
+        <input
+          type="file"
+          id="bannerImageInput"
+          accept="image/*"
+          hidden
+        />
+      </div>
+
+      <!-- PROFILE MAIN INFO -->
+      <div class="profile-main-info">
+
+        <!-- PROFILE IMAGE -->
+        <div class="profile-avatar-wrap">
+          <img
+            class="profile-avatar"
+            id="mainProfileImage"
+            src="../images/profile.jpg"
+            alt="Profile picture"
+          />
+
+          <button
+            class="upload-photo-btn"
+            id="customUploadButton"
+            type="button"
+            aria-label="Change profile picture"
+          >
+            ✎
+          </button>
+
+          <input
+            type="file"
+            id="profileImageInput"
+            accept="image/*"
+            hidden
+          />
+        </div>
+
+        <!-- PROFILE TEXT -->
+        <div class="profile-text">
+          <h1 id="profileName">Username</h1>
+
+          <p class="profile-handle" id="profileHandle">
+            @username
+          </p>
+
+          <p class="profile-bio" id="profileBio">
+            Anime and manga explorer. Building my watchlist, sharing recommendations,
+            and discovering new stories.
+          </p>
+        </div>
+
+        <!-- PROFILE ACTIONS -->
+        <div class="profile-actions">
+          <button
+            class="edit-profile-btn"
+            id="editProfileButton"
+            type="button"
+            data-i18n="profile.editProfile"
+          >
+            Edit Profile
+          </button>
+
+          <button
+            class="share-profile-btn"
+            id="shareProfileButton"
+            type="button"
+            data-i18n="profile.share"
+          >
+            Share
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE LAYOUT -->
+    <section class="profile-layout">
+
+      <!-- LEFT SIDEBAR -->
+      <aside class="profile-sidebar">
+
+        <!-- STATS CARD -->
+        <div class="glass-card stats-card">
+          <h2 data-i18n="profile.stats">Stats</h2>
+
+          <div class="stats-grid">
+            <button class="stat-box" data-stat="posts" type="button">
+              <strong id="postCount">24</strong>
+              <span data-i18n="profile.posts">Posts</span>
+            </button>
+
+            <button class="stat-box" data-stat="threads" type="button">
+              <strong id="threadCount">18</strong>
+              <span data-i18n="profile.threads">Threads</span>
+            </button>
+
+            <button class="stat-box" data-stat="followers" type="button">
+              <strong id="followersCount">0</strong>
+              <span data-i18n="profile.followers">Followers</span>
+            </button>
+
+            <button class="stat-box" data-stat="following" type="button">
+              <strong id="followingCount">0</strong>
+              <span data-i18n="profile.following">Following</span>
+            </button>
+
+            <button class="stat-box" data-stat="animeWatched" type="button">
+              <strong id="animeWatchedCount">0</strong>
+              <span data-i18n="profile.animeWatched">Anime Watched</span>
+            </button>
+
+            <button class="stat-box" data-stat="mangaRead" type="button">
+              <strong id="mangaReadCount">0</strong>
+              <span data-i18n="profile.mangaRead">Manga Read</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- DETAILS CARD -->
+        <div class="glass-card details-card">
+          <h2 data-i18n="profile.details">Details</h2>
+
+          <div class="detail-row">
+            <span data-i18n="profile.gender">Gender</span>
+            <strong id="profileGender">Not added</strong>
+          </div>
+
+          <div class="detail-row">
+            <span data-i18n="profile.location">Location</span>
+            <strong id="profileLocation">India</strong>
+          </div>
+
+          <div class="detail-row">
+            <span data-i18n="profile.joined">Joined</span>
+            <strong id="profileJoined">2026</strong>
+          </div>
+
+          <div class="detail-row">
+            <span data-i18n="profile.favouriteGenre">Favourite Genre</span>
+            <strong id="profileGenre">Action Fantasy</strong>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- RIGHT CONTENT -->
+      <section class="profile-content">
+
+        <!-- PROFILE TABS -->
+        <div class="profile-tabs">
+          <button
+            class="profile-tab active-tab"
+            data-tab="posts"
+            type="button"
+            data-i18n="profile.posts"
+          >
+            Posts
+          </button>
+
+          <button
+            class="profile-tab"
+            data-tab="threads"
+            type="button"
+            data-i18n="profile.threads"
+          >
+            Threads
+          </button>
+
+          <button
+            class="profile-tab"
+            data-tab="watchlist"
+            type="button"
+            data-i18n="profile.watchlist"
+          >
+            Watchlist
+          </button>
+
+          <button
+            class="profile-tab"
+            data-tab="reviews"
+            type="button"
+            data-i18n="profile.reviews"
+          >
+            Reviews
+          </button>
+        </div>
+
+        <!-- POSTS TAB -->
+        <div class="tab-panel active-panel" id="postsPanel">
+          <div class="cards-holder" id="postsHolder"></div>
+        </div>
+
+        <!-- THREADS TAB -->
+        <div class="tab-panel" id="threadsPanel">
+          <div class="cards-holder" id="threadsHolder"></div>
+        </div>
+
+        <!-- WATCHLIST TAB -->
+        <div class="tab-panel" id="watchlistPanel">
+
+          <!-- ANIME WATCHLIST -->
+          <section class="watchlist-section">
+            <div class="watchlist-section-header">
+              <div>
+                <h3 data-i18n="profile.anime">Anime</h3>
+                <p data-i18n="profile.animeWatchlistText">
+                  Anime added from the Anime page will appear here.
+                </p>
+              </div>
+
+              <span class="watchlist-total" id="animeTotalCount">0 Anime</span>
+            </div>
+
+            <div class="watchlist-status-grid">
+
+              <div class="watchlist-status-column">
+                <div class="status-column-top">
+                  <h4 data-i18n="profile.planningToWatch">Planning to Watch</h4>
+                  <button class="watchlist-more-btn" data-watchlist-toggle="animePlanningToWatchList" type="button">
+                    Show More
+                  </button>
+                </div>
+
+                <div class="watchlist-items compact-list" id="animePlanningToWatchList"></div>
+              </div>
+
+              <div class="watchlist-status-column">
+                <div class="status-column-top">
+                  <h4 data-i18n="profile.watching">Watching</h4>
+                  <button class="watchlist-more-btn" data-watchlist-toggle="animeWatchingList" type="button">
+                    Show More
+                  </button>
+                </div>
+
+                <div class="watchlist-items compact-list" id="animeWatchingList"></div>
+              </div>
+
+              <div class="watchlist-status-column">
+                <div class="status-column-top">
+                  <h4 data-i18n="profile.completed">Completed</h4>
+                  <button class="watchlist-more-btn" data-watchlist-toggle="animeCompletedList" type="button">
+                    Show More
+                  </button>
+                </div>
+
+                <div class="watchlist-items compact-list" id="animeCompletedList"></div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- MANGA WATCHLIST -->
+          <section class="watchlist-section">
+            <div class="watchlist-section-header">
+              <div>
+                <h3 data-i18n="profile.manga">Manga</h3>
+                <p data-i18n="profile.mangaWatchlistText">
+                  Manga added from the Manga page will appear here.
+                </p>
+              </div>
+
+              <span class="watchlist-total" id="mangaTotalCount">0 Manga</span>
+            </div>
+
+            <div class="watchlist-status-grid">
+
+              <div class="watchlist-status-column">
+                <div class="status-column-top">
+                  <h4 data-i18n="profile.planningToRead">Planning to Read</h4>
+                  <button class="watchlist-more-btn" data-watchlist-toggle="mangaPlanningToReadList" type="button">
+                    Show More
+                  </button>
+                </div>
+
+                <div class="watchlist-items compact-list" id="mangaPlanningToReadList"></div>
+              </div>
+
+              <div class="watchlist-status-column">
+                <div class="status-column-top">
+                  <h4 data-i18n="profile.reading">Reading</h4>
+                  <button class="watchlist-more-btn" data-watchlist-toggle="mangaReadingList" type="button">
+                    Show More
+                  </button>
+                </div>
+
+                <div class="watchlist-items compact-list" id="mangaReadingList"></div>
+              </div>
+
+              <div class="watchlist-status-column">
+                <div class="status-column-top">
+                  <h4 data-i18n="profile.read">Read</h4>
+                  <button class="watchlist-more-btn" data-watchlist-toggle="mangaReadList" type="button">
+                    Show More
+                  </button>
+                </div>
+
+                <div class="watchlist-items compact-list" id="mangaReadList"></div>
+              </div>
+
+            </div>
+          </section>
+
+        </div>
+
+        <!-- REVIEWS TAB -->
+        <div class="tab-panel" id="reviewsPanel">
+          <div class="reviews-holder" id="profileReviewsHolder">
+            <p class="empty-state">
+              Your saved anime and manga reviews will appear here.
+            </p>
+          </div>
+        </div>
+
+      </section>
+    </section>
+  </main>
+
+  <!-- EDIT PROFILE MODAL -->
+  <div class="profile-modal" id="editProfileModal">
+    <div class="modal-box">
+      <button
+        class="modal-close"
+        id="closeEditModalButton"
+        type="button"
+        aria-label="Close edit profile modal"
+      >
+        ×
+      </button>
+
+      <p class="modal-label" data-i18n="profile.editProfileLabel">EDIT PROFILE</p>
+      <h2 data-i18n="profile.customizeProfile">Customize your profile</h2>
+
+      <label>
+        <span data-i18n="profile.displayName">Display Name</span>
+        <input
+          id="editNameInput"
+          type="text"
+          placeholder="Username"
+          data-i18n-placeholder="profile.usernamePlaceholder"
+        />
+      </label>
+
+      <label>
+        <span data-i18n="profile.handle">Handle</span>
+        <input
+          id="editHandleInput"
+          type="text"
+          placeholder="@username"
+          data-i18n-placeholder="profile.handlePlaceholder"
+        />
+      </label>
+
+      <label>
+        <span data-i18n="profile.bio">Bio</span>
+        <textarea
+          id="editBioInput"
+          placeholder="Write something about yourself..."
+          data-i18n-placeholder="profile.bioPlaceholder"
+        ></textarea>
+      </label>
+
+      <label>
+        <span data-i18n="profile.gender">Gender</span>
+        <select id="editGenderInput">
+          <option value="">Not added</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+        </select>
+      </label>
+
+      <label>
+        <span data-i18n="profile.location">Location</span>
+        <input
+          id="editLocationInput"
+          type="text"
+          placeholder="India"
+        />
+      </label>
+
+      <label>
+        <span data-i18n="profile.favouriteGenre">Favourite Genre</span>
+        <input
+          id="editGenreInput"
+          type="text"
+          placeholder="Action Fantasy"
+        />
+      </label>
+
+      <button
+        class="save-profile-btn"
+        id="saveProfileButton"
+        type="button"
+        data-i18n="profile.saveChanges"
+      >
+        Save Changes
+      </button>
+    </div>
+  </div>
+
+  <!-- STATS POPUP -->
+  <div class="stats-popup" id="statsPopup">
+    <div class="stats-popup-box">
+      <button
+        class="modal-close"
+        id="closeStatsPopupButton"
+        type="button"
+        aria-label="Close stats popup"
+      >
+        ×
+      </button>
+
+      <p class="modal-label" data-i18n="profile.profileStats">PROFILE STATS</p>
+      <h2 id="statsPopupTitle">Stats</h2>
+      <p id="statsPopupText">Profile stats will appear here.</p>
+    </div>
+  </div>
+
+  <!-- FOLLOWERS / FOLLOWING POPUP -->
+  <div class="profile-modal user-list-modal" id="userListModal">
+    <div class="modal-box user-list-box">
+      <button
+        class="modal-close"
+        id="closeUserListModalButton"
+        type="button"
+        aria-label="Close user list modal"
+      >
+        ×
+      </button>
+
+      <p class="modal-label" id="userListLabel">USERS</p>
+      <h2 id="userListTitle">Followers</h2>
+
+      <div class="user-list-scroll" id="userListScroll"></div>
+    </div>
+  </div>
+
+  <!-- ANIME / MANGA DETAILS MODAL FOR PROFILE WATCHLIST -->
+  <div
+    class="anime-details-modal profile-media-details-modal"
+    id="profileMediaDetailsModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="detailsTitle"
+  >
+    <div class="details-modal-box">
+      <button
+        class="details-close"
+        id="mediaDetailsCloseButton"
+        type="button"
+        aria-label="Close details"
+      >
+        ×
+      </button>
+
+      <div class="details-loader" id="mediaDetailsLoader">
+        Loading details...
+      </div>
+
+      <div class="details-content" id="mediaDetailsContent"></div>
+    </div>
+  </div>
+  <!-- IMAGE EDITOR MODAL -->
+<div class="profile-modal image-editor-modal" id="profileImageEditorModal">
+  <div class="image-editor-box">
+    <button
+      class="modal-close image-editor-close"
+      id="closeImageEditorButton"
+      type="button"
+      aria-label="Close image editor"
+    >
+      ×
+    </button>
+
+    <p class="modal-label" id="imageEditorLabel">EDIT IMAGE</p>
+    <h2 id="imageEditorTitle">Adjust your image</h2>
+
+    <p class="image-editor-help" id="imageEditorHelp">
+      Drag the image to position it. Use zoom to fit it properly.
+    </p>
+
+    <div class="image-editor-stage">
+      <div class="image-editor-frame" id="imageEditorFrame">
+        <canvas id="imageEditorCanvas"></canvas>
+      </div>
+    </div>
+
+    <div class="image-editor-controls">
+      <label class="image-editor-zoom-label" for="imageEditorZoom">
+        Zoom
+      </label>
+
+      <input
+        id="imageEditorZoom"
+        type="range"
+        min="100"
+        max="300"
+        step="1"
+        value="100"
+      />
+    </div>
+
+    <div class="image-editor-actions">
+      <button class="image-editor-secondary-btn" id="resetImageEditorButton" type="button">
+        Reset
+      </button>
+
+      <button class="image-editor-secondary-btn" id="cancelImageEditorButton" type="button">
+        Cancel
+      </button>
+
+      <button class="image-editor-apply-btn" id="applyImageEditorButton" type="button">
+        Apply
+      </button>
+    </div>
+  </div>
+</div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">Saved</div>
+
+  <!-- GLOBAL THEME JS -->
+  <script src="../components/global-theme/global-theme.js"></script>
+
+  <!-- SHARED NAVBAR JS -->
+  <script src="../components/navigation-bar/navbar.js"></script>
+
+  <script src="../components/auth-guard/auth-guard.js"></script>
+
+  <!-- PROFILE JS -->
+  <script src="profile.js"></script>
+</body>
+</html>

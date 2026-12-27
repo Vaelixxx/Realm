@@ -1,0 +1,1411 @@
+/* ================================
+   SHARED REALM NAVBAR VARIABLES
+================================ */
+
+:root {
+  --realm-text: #f7f7f7;
+  --realm-muted: #aeb4c4;
+  --realm-dark: #080d1d;
+
+  --realm-nav-bg: rgba(255, 255, 255, 0.045);
+  --realm-nav-border: rgba(255, 255, 255, 0.18);
+  --realm-nav-panel: rgba(255, 255, 255, 0.065);
+  --realm-nav-panel-hover: rgba(255, 255, 255, 0.14);
+
+  --realm-dropdown-bg: rgba(0, 0, 0, 0.88);
+  --realm-border-bright: rgba(255, 255, 255, 0.36);
+
+  --realm-accent: #9b5cff;
+  --realm-accent-soft: rgba(155, 92, 255, 0.24);
+  --realm-accent-mid: rgba(155, 92, 255, 0.42);
+  --realm-accent-strong: rgba(155, 92, 255, 0.72);
+
+  --realm-badge-red: #ff385c;
+}
+
+/* ================================
+   LIGHT MODE SUPPORT
+================================ */
+
+html[data-theme="light"] {
+  --realm-text: #111827;
+  --realm-muted: #4b5563;
+  --realm-dark: #f4f6fb;
+
+  --realm-nav-bg: rgba(255, 255, 255, 0.68);
+  --realm-nav-border: rgba(0, 0, 0, 0.12);
+  --realm-nav-panel: rgba(0, 0, 0, 0.055);
+  --realm-nav-panel-hover: rgba(0, 0, 0, 0.1);
+
+  --realm-dropdown-bg: rgba(255, 255, 255, 0.94);
+  --realm-border-bright: rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme="light"] body {
+  color: #111827;
+  background-color: #f4f6fb;
+}
+
+/* ================================
+   SEARCH INPUT CLEANUP
+================================ */
+
+input[type="search"]::-webkit-search-cancel-button {
+  appearance: none;
+  -webkit-appearance: none;
+  display: none;
+}
+
+input[type="search"]::-ms-clear,
+input[type="search"]::-ms-reveal {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.realm-hidden-by-search {
+  display: none !important;
+}
+
+/* ================================
+   NAVBAR
+================================ */
+
+.navbar {
+  position: relative;
+  z-index: 9999;
+  overflow: visible;
+
+  width: calc(100% - 60px);
+  max-width: 1500px;
+  min-height: 76px;
+  margin: 0 auto 32px;
+  padding: 0 22px;
+
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(260px, 460px) minmax(260px, 1fr);
+  align-items: center;
+  gap: 22px;
+
+  border: 1.5px solid var(--realm-nav-border);
+  border-radius: 999px;
+
+  background: var(--realm-nav-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  color: var(--realm-text);
+  pointer-events: auto;
+}
+
+/* ================================
+   LEFT AREA
+================================ */
+
+.nav-left {
+  grid-column: 1;
+  justify-self: start;
+
+  display: flex;
+  align-items: center;
+  gap: 34px;
+
+  min-width: 0;
+}
+
+.brand {
+  color: var(--realm-text);
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-decoration: none;
+  white-space: nowrap;
+  text-shadow: 0 0 18px var(--realm-accent-soft);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  white-space: nowrap;
+}
+
+.nav-links a {
+  color: rgba(247, 247, 247, 0.68);
+  font-weight: 700;
+  text-decoration: none;
+  transition: 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active,
+.brand.active {
+  color: var(--realm-text);
+  text-shadow: 0 0 16px var(--realm-accent-soft);
+}
+
+html[data-theme="light"] .nav-links a {
+  color: rgba(17, 24, 39, 0.68);
+}
+
+/* ================================
+   CENTER SEARCH BAR
+================================ */
+
+.nav-search {
+  grid-column: 2;
+  justify-self: center;
+
+  position: relative;
+  left: auto;
+  transform: none;
+
+  width: 100%;
+  max-width: 460px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 0 9px 0 18px;
+
+  border: 1px solid var(--realm-nav-border);
+  border-radius: 999px;
+
+  background: var(--realm-nav-panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  transition: 0.25s ease;
+}
+
+.nav-search:focus-within {
+  border-color: var(--realm-border-bright);
+  background: var(--realm-nav-panel-hover);
+  box-shadow: 0 0 18px var(--realm-accent-soft);
+}
+
+.nav-search input,
+.nav-search input:focus,
+.nav-search input:focus-visible,
+.nav-search input:active {
+  width: 100%;
+  min-width: 0;
+
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+
+  background: transparent !important;
+  color: var(--realm-text);
+
+  font-size: 14px;
+}
+
+.nav-search input::-moz-focus-inner {
+  border: 0 !important;
+}
+
+.nav-search input::placeholder {
+  color: rgba(247, 247, 247, 0.55);
+}
+
+html[data-theme="light"] .nav-search input::placeholder {
+  color: rgba(17, 24, 39, 0.55);
+}
+
+.nav-clear-btn {
+  width: 28px;
+  height: 28px;
+
+  display: none;
+  place-items: center;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--realm-text);
+
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+
+  opacity: 0.85;
+  transition: 0.2s ease;
+}
+
+.nav-clear-btn.show-clear {
+  display: grid;
+}
+
+.nav-clear-btn:hover {
+  background: var(--realm-nav-panel-hover);
+  opacity: 1;
+}
+
+.nav-search-btn {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--realm-text);
+
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.nav-search-btn svg {
+  width: 18px;
+  height: 18px;
+
+  display: block;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-search-btn:hover {
+  background: var(--realm-nav-panel-hover);
+}
+
+/* ================================
+   RIGHT ACTIONS
+================================ */
+
+.nav-actions {
+  grid-column: 3;
+  justify-self: end;
+
+  position: relative;
+  z-index: 30000;
+  overflow: visible;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+
+  min-width: max-content;
+}
+
+.notification-menu {
+  order: 1;
+}
+
+.message-btn {
+  order: 2;
+}
+
+.nav-profile-menu {
+  order: 3;
+}
+
+/* ================================
+   NOTIFICATION / MESSAGE ICON BUTTONS
+================================ */
+
+.notification-menu {
+  position: relative;
+  z-index: 45000;
+  overflow: visible;
+}
+
+.nav-icon-action,
+.nav-pill-action {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  padding: 0;
+
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid var(--realm-nav-border);
+  border-radius: 50%;
+
+  background: var(--realm-nav-panel);
+  color: var(--realm-text);
+
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.nav-icon-action:hover,
+.nav-pill-action:hover,
+.nav-icon-action.active,
+.nav-pill-action.active {
+  transform: translateY(-2px);
+  border-color: var(--realm-border-bright);
+  background: var(--realm-nav-panel-hover);
+  box-shadow: 0 0 18px var(--realm-accent-soft);
+}
+
+.nav-action-icon {
+  width: 24px;
+  height: 24px;
+
+  position: relative;
+
+  display: grid;
+  place-items: center;
+}
+
+.nav-action-icon svg {
+  width: 22px;
+  height: 22px;
+
+  display: block;
+
+  color: var(--realm-text);
+}
+
+/* Bell icon */
+.notification-btn .nav-action-icon svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Paper-plane message icon */
+.message-btn .nav-action-icon svg {
+  fill: none !important;
+  stroke: currentColor !important;
+  color: var(--realm-text);
+}
+
+.message-btn .nav-action-icon svg path {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-action-text {
+  display: none !important;
+}
+
+.nav-badge {
+  position: absolute;
+  top: -10px;
+  right: -12px;
+  z-index: 5;
+
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 999px;
+  background: var(--realm-badge-red);
+  color: #fff;
+  border: 2px solid rgba(0, 0, 0, 0.72);
+
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.nav-badge.hide,
+.mini-tab-badge.hide {
+  display: none !important;
+}
+
+/* ================================
+   NOTIFICATION DROPDOWN
+================================ */
+
+.notification-dropdown {
+  position: absolute;
+  top: calc(100% + 16px);
+  right: 0;
+  z-index: 50000;
+
+  width: min(390px, calc(100vw - 24px));
+  max-height: 620px;
+  padding: 12px;
+
+  border: 1px solid var(--realm-nav-border);
+  border-radius: 22px;
+
+  background: var(--realm-dropdown-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.96);
+
+  transition: 0.22s ease;
+}
+
+.notification-dropdown.show-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.notification-dropdown::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 18px;
+
+  width: 14px;
+  height: 14px;
+
+  background: var(--realm-dropdown-bg);
+  border-left: 1px solid var(--realm-nav-border);
+  border-top: 1px solid var(--realm-nav-border);
+
+  transform: rotate(45deg);
+}
+
+.notification-dropdown-head {
+  padding: 4px 4px 12px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.notification-dropdown-head strong,
+.notification-dropdown-head span {
+  display: block;
+}
+
+.notification-dropdown-head strong {
+  color: var(--realm-text);
+  font-size: 1rem;
+}
+
+.notification-dropdown-head span {
+  margin-top: 4px;
+  color: var(--realm-muted);
+  font-size: 0.78rem;
+}
+
+.mark-read-btn {
+  min-height: 32px;
+  padding: 0 10px;
+
+  border: 1px solid var(--realm-nav-border);
+  border-radius: 999px;
+
+  background: var(--realm-nav-panel);
+  color: var(--realm-text);
+
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.mark-read-btn:hover {
+  background: var(--realm-nav-panel-hover);
+}
+
+.notification-tabs {
+  padding: 4px;
+  margin-bottom: 10px;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.notification-tab {
+  min-height: 36px;
+
+  position: relative;
+
+  border: 0;
+  border-radius: 999px;
+
+  background: transparent;
+  color: var(--realm-muted);
+
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.notification-tab.active-notification-tab {
+  color: #fff;
+  background: var(--realm-accent);
+}
+
+.mini-tab-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 6px;
+
+  display: inline-grid;
+  place-items: center;
+
+  border-radius: 999px;
+  background: var(--realm-badge-red);
+  color: #fff;
+
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.notification-panel {
+  display: none;
+}
+
+.notification-panel.active-notification-panel {
+  display: block;
+}
+
+.notification-list {
+  display: grid;
+  gap: 9px;
+
+  max-height: 440px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.notification-list::-webkit-scrollbar {
+  width: 7px;
+}
+
+.notification-list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.notification-item {
+  min-height: 64px;
+  padding: 11px;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.065);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+
+  color: var(--realm-text);
+}
+
+.notification-item.unread-notification {
+  border-color: var(--realm-accent-mid);
+  box-shadow: 0 0 16px var(--realm-accent-soft);
+}
+
+.notification-icon {
+  width: 36px;
+  height: 36px;
+
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 36px;
+
+  border-radius: 50%;
+  background: var(--realm-accent-soft);
+  color: #fff;
+
+  font-size: 15px;
+}
+
+.notification-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.notification-copy strong,
+.notification-copy span,
+.notification-copy small {
+  display: block;
+}
+
+.notification-copy strong {
+  color: var(--realm-text);
+  font-size: 0.86rem;
+}
+
+.notification-copy span {
+  margin-top: 4px;
+  color: var(--realm-muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.notification-copy small {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.46);
+  font-size: 0.7rem;
+}
+
+.request-section + .request-section {
+  margin-top: 14px;
+}
+
+.request-section h4 {
+  margin: 0 0 8px 4px;
+  color: var(--realm-text);
+  font-size: 0.86rem;
+}
+
+.request-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.request-actions button {
+  min-height: 30px;
+  padding: 0 10px;
+
+  border-radius: 999px;
+  border: 1px solid var(--realm-nav-border);
+
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.accept-request-btn {
+  background: #23a55a;
+}
+
+.decline-request-btn,
+.cancel-request-btn {
+  background: rgba(255, 49, 86, 0.18);
+}
+
+.empty-notification {
+  padding: 22px 14px;
+
+  border-radius: 18px;
+
+  color: var(--realm-muted);
+  text-align: center;
+  line-height: 1.55;
+
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+/* ================================
+   PROFILE BUTTON
+================================ */
+
+.nav-profile-menu {
+  position: relative;
+  z-index: 40000;
+  overflow: visible;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+}
+
+.profile-link {
+  position: relative;
+
+  width: 52px;
+  height: 52px;
+  padding: 0;
+
+  display: grid;
+  place-items: center;
+
+  border: 2px solid var(--realm-border-bright);
+  border-radius: 50%;
+
+  background: var(--realm-nav-panel);
+  color: var(--realm-text);
+
+  cursor: pointer;
+  text-decoration: none;
+  overflow: hidden;
+
+  transition: 0.25s ease;
+}
+
+.profile-link:hover {
+  transform: translateY(-2px) scale(1.04);
+  border-color: var(--realm-text);
+  box-shadow: 0 0 18px var(--realm-accent-soft);
+}
+
+.profile-icon {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-icon.hide {
+  display: none !important;
+}
+
+.profile-fallback {
+  position: absolute;
+  inset: 0;
+
+  display: none;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: var(--realm-nav-panel);
+  color: var(--realm-text);
+
+  font-size: 18px !important;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.profile-fallback.show {
+  display: grid !important;
+}
+
+/* ================================
+   PROFILE DROPDOWN
+================================ */
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 16px);
+  right: 0;
+  z-index: 50000;
+
+  width: 230px;
+  padding: 10px;
+
+  border: 1px solid var(--realm-nav-border);
+  border-radius: 20px;
+
+  background: var(--realm-dropdown-bg);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px) scale(0.96);
+
+  transition: 0.22s ease;
+}
+
+.profile-dropdown.show-dropdown {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.profile-dropdown::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 22px;
+
+  width: 14px;
+  height: 14px;
+
+  background: var(--realm-dropdown-bg);
+  border-left: 1px solid var(--realm-nav-border);
+  border-top: 1px solid var(--realm-nav-border);
+
+  transform: rotate(45deg);
+}
+
+.profile-dropdown a,
+.profile-dropdown-action {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 14px;
+
+  border: 0;
+  border-radius: 14px;
+
+  background: transparent;
+  color: var(--realm-text);
+
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+
+  cursor: pointer;
+  transition: 0.22s ease;
+}
+
+.profile-dropdown a .dropdown-icon,
+.profile-dropdown-action .dropdown-icon {
+  width: 24px;
+  height: 24px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  background: var(--realm-nav-panel);
+
+  font-size: 13px;
+}
+
+.profile-dropdown a b,
+.profile-dropdown-action b {
+  font: inherit;
+}
+
+.profile-dropdown a:hover,
+.profile-dropdown a.active,
+.profile-dropdown-action:hover {
+  background: var(--realm-nav-panel-hover);
+  color: var(--realm-text);
+  transform: translateX(3px);
+}
+
+.logout-dropdown-button {
+  margin-top: 4px;
+  color: #ff6b86;
+}
+
+.logout-dropdown-button .dropdown-icon {
+  background: rgba(255, 56, 92, 0.16);
+}
+
+/* ================================
+   LOGOUT CONFIRM MODAL
+================================ */
+
+.navbar-logout-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.64);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.navbar-logout-modal.show-logout-modal {
+  display: flex;
+}
+
+.navbar-logout-box {
+  width: min(390px, 100%);
+
+  padding: 24px;
+
+  border: 1px solid var(--realm-nav-border);
+  border-radius: 24px;
+
+  background: var(--realm-dropdown-bg);
+  color: var(--realm-text);
+
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+
+  text-align: center;
+}
+
+.navbar-logout-box h3 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+}
+
+.navbar-logout-box p {
+  margin: 0;
+  color: var(--realm-muted);
+  line-height: 1.5;
+}
+
+.navbar-logout-actions {
+  margin-top: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.logout-cancel-btn,
+.logout-confirm-btn {
+  min-width: 120px;
+  min-height: 42px;
+  padding: 0 18px;
+
+  border-radius: 999px;
+
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.22s ease;
+}
+
+.logout-cancel-btn {
+  border: 1px solid var(--realm-nav-border);
+  background: var(--realm-nav-panel);
+  color: var(--realm-text);
+}
+
+.logout-confirm-btn {
+  border: 1px solid rgba(255, 56, 92, 0.55);
+  background: #ff385c;
+  color: #fff;
+}
+
+.logout-cancel-btn:hover,
+.logout-confirm-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 1180px) {
+  .navbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+
+    min-height: auto;
+    padding: 16px 20px;
+    border-radius: 30px;
+  }
+
+  .nav-left {
+    grid-column: 1 / 2;
+    grid-row: 1;
+    gap: 24px;
+  }
+
+  .nav-actions {
+    grid-column: 2 / 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .nav-search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    width: 100%;
+    max-width: 560px;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    width: calc(100% - 24px);
+    padding: 16px;
+
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto auto;
+    gap: 14px;
+
+    border-radius: 28px;
+  }
+
+  .nav-left {
+    grid-column: 1 / -1;
+    grid-row: 1;
+
+    width: 100%;
+    padding-right: 170px;
+
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .brand {
+    font-size: 22px;
+  }
+
+  .nav-links {
+    width: 100%;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-actions {
+    grid-column: 2;
+    grid-row: 1;
+
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    justify-self: end;
+    gap: 8px;
+  }
+
+  .nav-search {
+    grid-column: 1 / -1;
+    grid-row: 3;
+
+    width: 100%;
+    max-width: none;
+  }
+
+  .nav-icon-action,
+  .nav-pill-action {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+  }
+
+  .profile-link {
+    width: 44px;
+    height: 44px;
+  }
+
+  .profile-dropdown,
+  .notification-dropdown {
+    right: -2px;
+  }
+}
+
+@media (max-width: 520px) {
+  .navbar {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .nav-left {
+    padding-right: 150px;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .nav-icon-action,
+  .nav-pill-action {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+  }
+
+  .nav-action-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .profile-link {
+    width: 38px;
+    height: 38px;
+  }
+
+  .profile-fallback {
+    font-size: 17px !important;
+  }
+
+  .notification-dropdown {
+    width: calc(100vw - 18px);
+    right: -52px;
+  }
+
+  .profile-dropdown {
+    right: -2px;
+  }
+
+  .nav-badge {
+    top: -8px;
+    right: -10px;
+  }
+
+  .navbar-logout-actions {
+    flex-direction: column;
+  }
+
+  .logout-cancel-btn,
+  .logout-confirm-btn {
+    width: 100%;
+  }
+}
+
+/* ================================
+   NOTIFICATION REQUEST PROFILE UI
+================================ */
+
+.notification-request-item {
+  align-items: flex-start;
+}
+
+.notification-avatar-btn {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  padding: 0;
+
+  border: 1px solid var(--realm-accent-mid, rgba(155, 92, 255, 0.42));
+  border-radius: 50%;
+
+  background: var(--realm-accent-soft, rgba(155, 92, 255, 0.24));
+  color: #fff;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.notification-avatar-btn:hover,
+.notification-name-btn:hover {
+  filter: brightness(1.15);
+  text-decoration: underline;
+}
+
+.notification-avatar-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.notification-avatar-fallback {
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+  place-items: center;
+
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.notification-name-btn {
+  width: fit-content;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+  color: var(--realm-text);
+
+  font-size: 0.86rem;
+  font-weight: 900;
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.request-actions .cancel-request-btn {
+  background: rgba(255, 49, 86, 0.22);
+  border-color: rgba(255, 49, 86, 0.45);
+  color: #fff;
+}
+
+.request-actions .cancel-request-btn:hover {
+  background: #ff3156;
+}
+
+/* ================================
+   FINAL REQUEST CARD FIX
+================================ */
+
+.request-actions [data-open-request-profile] {
+  display: none !important;
+}
+
+.notification-request-item {
+  align-items: flex-start;
+}
+
+.notification-avatar-btn,
+.final-request-avatar {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  padding: 0;
+
+  border-radius: 50%;
+  border: 1px solid var(--realm-accent-mid, rgba(155, 92, 255, 0.42));
+
+  background: var(--realm-accent-soft, rgba(155, 92, 255, 0.24));
+  color: #fff;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.notification-avatar-img,
+.final-request-avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+}
+
+.notification-avatar-fallback {
+  font-size: 0.9rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.notification-name-btn {
+  width: fit-content;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+  color: var(--realm-text);
+
+  font-size: 0.86rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.notification-name-btn:hover,
+.notification-avatar-btn:hover {
+  filter: brightness(1.15);
+}
+
+.cancel-request-btn {
+  background: rgba(255, 49, 86, 0.24) !important;
+  border-color: rgba(255, 49, 86, 0.5) !important;
+}
+
+.cancel-request-btn:hover {
+  background: #ff3156 !important;
+}
+
+/* ================================
+   REQUEST BUTTON COLORS
+================================ */
+
+.accept-request-btn,
+[data-final-request-action="accept"] {
+  background: #22c55e !important;
+  border-color: rgba(34, 197, 94, 0.65) !important;
+  color: #fff !important;
+}
+
+.accept-request-btn:hover,
+[data-final-request-action="accept"]:hover {
+  background: #16a34a !important;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.35) !important;
+}
+
+.cancel-request-btn,
+[data-final-request-action="cancel"] {
+  background: #ff3156 !important;
+  border-color: rgba(255, 49, 86, 0.65) !important;
+  color: #fff !important;
+}
+
+.cancel-request-btn:hover,
+[data-final-request-action="cancel"]:hover {
+  background: #e11d48 !important;
+  box-shadow: 0 0 16px rgba(255, 49, 86, 0.35) !important;
+}
+/* ================================
+   REQUEST BUTTON COLORS - SOFT STYLE
+================================ */
+
+.accept-request-btn,
+[data-final-request-action="accept"] {
+  background: rgba(34, 197, 94, 0.22) !important;
+  border: 1px solid rgba(34, 197, 94, 0.48) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.14) !important;
+}
+
+.accept-request-btn:hover,
+[data-final-request-action="accept"]:hover {
+  background: rgba(34, 197, 94, 0.34) !important;
+  border-color: rgba(34, 197, 94, 0.72) !important;
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.26) !important;
+}
+
+.decline-request-btn,
+.cancel-request-btn,
+[data-final-request-action="decline"],
+[data-final-request-action="cancel"] {
+  background: rgba(255, 49, 86, 0.22) !important;
+  border: 1px solid rgba(255, 49, 86, 0.48) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 14px rgba(255, 49, 86, 0.14) !important;
+}
+
+.decline-request-btn:hover,
+.cancel-request-btn:hover,
+[data-final-request-action="decline"]:hover,
+[data-final-request-action="cancel"]:hover {
+  background: rgba(255, 49, 86, 0.34) !important;
+  border-color: rgba(255, 49, 86, 0.72) !important;
+  box-shadow: 0 0 18px rgba(255, 49, 86, 0.26) !important;
+}

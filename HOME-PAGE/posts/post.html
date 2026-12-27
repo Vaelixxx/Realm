@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- BASIC PAGE SETUP -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>REALM — Posts</title>
+
+  <!-- GLOBAL THEME CSS -->
+  <link rel="stylesheet" href="../../components/global-theme/global-theme.css" />
+
+  <!-- SHARED NAVBAR CSS -->
+  <link rel="stylesheet" href="../../components/navigation-bar/navbar.css" />
+
+  <!-- POSTS CSS -->
+  <link rel="stylesheet" href="./post.css" />
+</head>
+
+<body data-page="posts">
+
+  <!-- ================================
+       BACKGROUND GLOWS
+  ================================ -->
+  <div class="page-glow glow-one"></div>
+  <div class="page-glow glow-two"></div>
+
+  <!-- ================================
+       SHARED NAVBAR
+  ================================ -->
+  <div id="navbar-container"></div>
+
+  <!-- ================================
+       MAIN FEED LAYOUT
+  ================================ -->
+  <main class="feed-layout">
+
+    <!-- ================================
+         LEFT SIDEBAR
+    ================================ -->
+    <aside class="side-panel left-panel">
+
+      <!-- PROFILE CARD -->
+      <section class="side-profile">
+        <img id="postSidebarAvatar" src="../../images/profile.jpg" alt="Your profile" />
+
+        <div>
+          <strong id="postSidebarName">Realm User</strong>
+          <span id="postSidebarHandle">@username</span>
+        </div>
+      </section>
+
+      <!-- SOCIAL NAVIGATION -->
+      <nav class="side-nav">
+        <a class="side-link active-side-link" href="./post.html">
+          <span>⌂</span>
+          <b>Home Feed</b>
+        </a>
+
+        <a class="side-link" href="#">
+          <span>⌕</span>
+          <b>Explore</b>
+        </a>
+
+        <a class="side-link" href="#">
+          <span>☷</span>
+          <b>Following</b>
+        </a>
+
+        <a class="side-link" href="#">
+          <span>◎</span>
+          <b>Notifications</b>
+        </a>
+
+        <a class="side-link" href="../../Messages/messages.html">
+          <span>✉</span>
+          <b>Messages</b>
+        </a>
+
+        <a class="side-link" href="#">
+          <span>▦</span>
+          <b>Communities</b>
+        </a>
+
+        <a class="side-link" href="#">
+          <span>▱</span>
+          <b>Bookmarks</b>
+        </a>
+
+        <a class="side-link" href="../Anime/anime.html">
+          <span>◉</span>
+          <b>Anime</b>
+        </a>
+
+        <a class="side-link" href="../Manga/manga.html">
+          <span>▣</span>
+          <b>Manga</b>
+        </a>
+
+        <a class="side-link" href="../../User Profile/profile.html">
+          <span>👤</span>
+          <b>Profile</b>
+        </a>
+
+        <a class="side-link" href="../../Settings/setting.html">
+          <span>⚙</span>
+          <b>Settings</b>
+        </a>
+      </nav>
+
+      <!-- CREATE BUTTON -->
+      <button class="create-post-btn" id="createPostButton" type="button">
+        Create Post
+      </button>
+
+      <!-- MINI STATS -->
+      <section class="side-stats">
+        <div>
+          <strong id="followingCount">128</strong>
+          <span>Following</span>
+        </div>
+
+        <div>
+          <strong id="followersCount">2.4K</strong>
+          <span>Followers</span>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ================================
+         CENTER FEED
+    ================================ -->
+    <section class="feed">
+
+      <!-- FEED HEADING -->
+      <section class="feed-heading">
+        <div>
+          <p class="eyebrow">YOUR TIMELINE</p>
+          <h1>Realm Feed</h1>
+        </div>
+
+        <div class="feed-filter-tabs">
+          <button class="feed-filter-btn active-filter" type="button" data-feed-filter="for-you">
+            For you
+          </button>
+
+          <button class="feed-filter-btn" type="button" data-feed-filter="following">
+            Following
+          </button>
+
+          <button class="feed-filter-btn" type="button" data-feed-filter="trending">
+            Trending
+          </button>
+        </div>
+      </section>
+
+      <!-- POST COMPOSER -->
+      <article class="composer-card" id="composerCard">
+        <img
+          id="composerAvatar"
+          src="../../images/profile.jpg"
+          alt="Your profile"
+          class="composer-avatar"
+        />
+
+        <div class="composer-content">
+          <textarea
+            id="composerTextarea"
+            placeholder="Share an anime thought, manga panel, theory, review, or recommendation..."
+            maxlength="600"
+          ></textarea>
+
+          <!-- IMAGE PREVIEW -->
+          <div class="composer-image-preview" id="composerImagePreview">
+            <img id="composerPreviewImage" src="" alt="Preview" />
+
+            <button type="button" id="removeComposerImageBtn">
+              ×
+            </button>
+          </div>
+
+          <!-- EMOJI PICKER -->
+          <div class="composer-emoji-picker" id="composerEmojiPicker">
+            <button type="button" data-emoji="😀">😀</button>
+            <button type="button" data-emoji="😂">😂</button>
+            <button type="button" data-emoji="😭">😭</button>
+            <button type="button" data-emoji="😍">😍</button>
+            <button type="button" data-emoji="😎">😎</button>
+            <button type="button" data-emoji="🔥">🔥</button>
+            <button type="button" data-emoji="❤️">❤️</button>
+            <button type="button" data-emoji="💀">💀</button>
+            <button type="button" data-emoji="👀">👀</button>
+            <button type="button" data-emoji="⭐">⭐</button>
+            <button type="button" data-emoji="🎉">🎉</button>
+            <button type="button" data-emoji="👍">👍</button>
+          </div>
+
+          <div class="composer-footer">
+            <div class="composer-tools">
+              <label class="composer-tool-btn" for="composerImageInput" title="Add image">
+                ▧
+                <input type="file" id="composerImageInput" accept="image/*" hidden />
+              </label>
+
+              <button class="composer-tool-btn" id="emojiToggleButton" type="button" title="Add emoji">
+                ☺
+              </button>
+
+              <button class="composer-tool-btn" id="pollComingSoonButton" type="button" title="Add poll">
+                ≡
+              </button>
+            </div>
+
+            <div class="composer-right">
+              <span id="postCharacterCount">0 / 600</span>
+
+              <button class="post-btn" id="publishPostButton" type="button">
+                Post
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SEARCH EMPTY STATE -->
+      <p class="posts-no-results" id="postsNoResults">
+        No posts found.
+      </p>
+
+      <!-- USER CREATED POSTS -->
+      <section class="created-posts-list" id="createdPostsList"></section>
+
+      <!-- POST CARD 1 -->
+      <article
+        class="post-card"
+        data-search-item
+        data-post-id="post-frieren"
+        data-search="akira senpai frieren beyond journey end emotional soundtrack atmosphere anime"
+        data-feed-type="trending"
+      >
+        <div class="post-header">
+          <img
+            src="../../images/profile.jpg"
+            alt="User avatar"
+            class="post-avatar"
+          />
+
+          <div class="post-user">
+            <strong>Akira Senpai</strong>
+            <span>@akira_senpai · 18m</span>
+          </div>
+
+          <button class="more-btn" type="button">•••</button>
+        </div>
+
+        <p class="post-text">
+          Finally started <strong>Frieren</strong> tonight. The atmosphere,
+          soundtrack, and quiet emotional moments are already perfect.
+          This is exactly the kind of anime I needed.
+        </p>
+
+        <div class="post-image image-one">
+          <span>FRIEREN</span>
+          <small>Beyond Journey's End</small>
+        </div>
+
+        <div class="post-actions">
+          <button type="button" data-post-action="like">
+            ♡ <span>2.4K</span>
+          </button>
+
+          <button type="button" data-post-action="comment">
+            ◌ <span>318</span>
+          </button>
+
+          <button type="button" data-post-action="share">
+            ↗ <span>97</span>
+          </button>
+
+          <button type="button" data-post-action="bookmark">
+            ▱
+          </button>
+        </div>
+      </article>
+
+      <!-- POST CARD 2 -->
+      <article
+        class="post-card"
+        data-search-item
+        data-post-id="post-chainsaw"
+        data-search="manga archive chainsaw man manga talk first chapter recommendations"
+        data-feed-type="for-you"
+      >
+        <div class="post-header">
+          <div class="post-avatar letter-avatar">M</div>
+
+          <div class="post-user">
+            <strong>Manga Archive</strong>
+            <span>@manga_archive · 42m</span>
+          </div>
+
+          <button class="more-btn" type="button">•••</button>
+        </div>
+
+        <p class="post-text">
+          What manga has the best first chapter ever? Mine is still
+          <strong>Chainsaw Man</strong>. It tells you everything about Denji
+          in a few pages.
+        </p>
+
+        <div class="tag-row">
+          <span>#MangaTalk</span>
+          <span>#ChainsawMan</span>
+          <span>#Recommendations</span>
+        </div>
+
+        <div class="post-actions">
+          <button type="button" data-post-action="like">
+            ♡ <span>846</span>
+          </button>
+
+          <button type="button" data-post-action="comment">
+            ◌ <span>166</span>
+          </button>
+
+          <button type="button" data-post-action="share">
+            ↗ <span>42</span>
+          </button>
+
+          <button type="button" data-post-action="bookmark">
+            ▱
+          </button>
+        </div>
+      </article>
+
+      <!-- POST CARD 3 -->
+      <article
+        class="post-card"
+        data-search-item
+        data-post-id="post-aot"
+        data-search="rin watches weekend watchlist attack on titan rewatch anime"
+        data-feed-type="following"
+      >
+        <div class="post-header">
+          <div class="post-avatar letter-avatar">R</div>
+
+          <div class="post-user">
+            <strong>Rin</strong>
+            <span>@rinwatches · 1h</span>
+          </div>
+
+          <button class="more-btn" type="button">•••</button>
+        </div>
+
+        <p class="post-text">
+          Weekend watchlist is ready. Rewatching <strong>Attack on Titan</strong>
+          from season one. Every episode hits differently when you know what is coming.
+        </p>
+
+        <div class="post-image image-two">
+          <span>WEEKEND</span>
+          <small>Attack on Titan rewatch</small>
+        </div>
+
+        <div class="post-actions">
+          <button type="button" data-post-action="like">
+            ♡ <span>1.1K</span>
+          </button>
+
+          <button type="button" data-post-action="comment">
+            ◌ <span>208</span>
+          </button>
+
+          <button type="button" data-post-action="share">
+            ↗ <span>65</span>
+          </button>
+
+          <button type="button" data-post-action="bookmark">
+            ▱
+          </button>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- ================================
+         RIGHT SIDEBAR
+    ================================ -->
+    <aside class="right-column">
+
+      <!-- TRENDING PANEL -->
+      <section class="side-panel trending-panel">
+        <div class="panel-title-row">
+          <h2>Trending in REALM</h2>
+          <button type="button" class="panel-more-btn">•••</button>
+        </div>
+
+        <a class="trend-item" href="#" data-search-item data-search="solo leveling anime trending posts">
+          <span>Trending in Anime</span>
+          <strong>Solo Leveling</strong>
+          <small>18.2K posts</small>
+        </a>
+
+        <a class="trend-item" href="#" data-search-item data-search="one piece 1150 manga trending posts">
+          <span>Trending in Manga</span>
+          <strong>One Piece 1150</strong>
+          <small>12.9K posts</small>
+        </a>
+
+        <a class="trend-item" href="#" data-search-item data-search="anime summer hashtag trending">
+          <span>Trending now</span>
+          <strong>#AnimeSummer</strong>
+          <small>9.4K posts</small>
+        </a>
+
+        <a class="show-more" href="#">Show more</a>
+      </section>
+
+      <!-- PEOPLE PANEL -->
+      <section class="side-panel people-panel">
+        <h2>Who to follow</h2>
+
+        <div class="follow-item" data-user-handle="@kaianime">
+          <div class="mini-avatar">K</div>
+
+          <div>
+            <strong>Kai</strong>
+            <span>@kaianime</span>
+          </div>
+
+          <button type="button" class="follow-btn">Follow</button>
+        </div>
+
+        <div class="follow-item" data-user-handle="@shonenvault">
+          <div class="mini-avatar">S</div>
+
+          <div>
+            <strong>Shonen Vault</strong>
+            <span>@shonenvault</span>
+          </div>
+
+          <button type="button" class="follow-btn">Follow</button>
+        </div>
+
+        <div class="follow-item" data-user-handle="@nami_reads">
+          <div class="mini-avatar">N</div>
+
+          <div>
+            <strong>Nami</strong>
+            <span>@nami_reads</span>
+          </div>
+
+          <button type="button" class="follow-btn">Follow</button>
+        </div>
+
+        <a class="show-more" href="#">Show more</a>
+      </section>
+    </aside>
+  </main>
+
+  <!-- ================================
+       COMMENTS MODAL
+  ================================ -->
+  <section class="comments-modal" id="commentsModal" aria-hidden="true">
+    <div class="comments-backdrop" id="commentsBackdrop"></div>
+
+    <article class="comments-box realm-glass">
+      <header class="comments-header">
+        <div>
+          <p class="eyebrow">COMMENTS</p>
+          <h2>Post discussion</h2>
+        </div>
+
+        <button class="comments-close-btn" id="commentsCloseBtn" type="button">
+          ×
+        </button>
+      </header>
+
+      <section class="comments-list" id="commentsList"></section>
+
+      <footer class="comments-input-row">
+        <input
+          type="text"
+          id="commentInput"
+          placeholder="Write a comment..."
+          autocomplete="off"
+        />
+
+        <button type="button" id="sendCommentBtn">
+          Send
+        </button>
+      </footer>
+    </article>
+  </section>
+
+  <!-- TOAST -->
+  <div class="posts-toast" id="postsToast">Done</div>
+
+  <!-- GLOBAL THEME JS -->
+  <script src="../../components/global-theme/global-theme.js"></script>
+
+  <!-- SHARED NAVBAR JS -->
+  <script src="../../components/navigation-bar/navbar.js"></script>
+
+
+
+  <!-- POSTS JS -->
+  <script src="./post.js"></script>
+</body>
+</html>

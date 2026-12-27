@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- BASIC PAGE SETUP -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>REALM | Home</title>
+
+  <!-- FONT AWESOME -->
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- GLOBAL THEME CSS -->
+  <link rel="stylesheet" href="../../components/global-theme/global-theme.css" />
+
+  <!-- SHARED NAVBAR CSS -->
+  <link rel="stylesheet" href="../../components/navigation-bar/navbar.css" />
+
+  <!-- HOME CSS -->
+  <link rel="stylesheet" href="./Home.css" />
+</head>
+
+<body data-page="home">
+
+  <!-- SHARED NAVBAR -->
+  <div id="navbar-container"></div>
+
+  <!-- HOME PAGE -->
+  <main class="home-shell">
+
+    <!-- LEFT PANEL -->
+    <aside class="home-sidebar realm-glass">
+
+      <!-- PROFILE MINI -->
+      <section class="sidebar-profile">
+        <div class="sidebar-profile-top">
+          <img id="sidebarProfileImage" src="../../images/profile.jpg" alt="Profile" />
+
+          <div>
+            <strong id="sidebarProfileName">Realm User</strong>
+            <span id="sidebarProfileHandle">@username</span>
+          </div>
+        </div>
+
+        <div class="sidebar-stats">
+          <button type="button" id="openFollowersBtn">
+            <strong id="followersCount">0</strong>
+            <span>Followers</span>
+          </button>
+
+          <button type="button" id="openFollowingBtn">
+            <strong id="followingCount">0</strong>
+            <span>Following</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="sidebar-divider"></div>
+
+      <section class="sidebar-block">
+        <p class="sidebar-label">Explore</p>
+
+        <button class="sidebar-link active-sidebar-link" type="button" data-home-filter="all">
+          <i class="fa-solid fa-house"></i>
+          <span>For You</span>
+        </button>
+
+        <button class="sidebar-link" type="button" data-home-filter="trending">
+          <i class="fa-solid fa-fire"></i>
+          <span>Trending</span>
+        </button>
+
+        <button class="sidebar-link" type="button" data-home-filter="controversial">
+          <i class="fa-solid fa-bolt"></i>
+          <span>Controversial</span>
+        </button>
+
+        <button class="sidebar-link" type="button" data-home-filter="top-rated">
+          <i class="fa-solid fa-star"></i>
+          <span>Top Rated</span>
+        </button>
+      </section>
+
+      <div class="sidebar-divider"></div>
+
+      <section class="sidebar-block">
+        <p class="sidebar-label">Content</p>
+
+        <button class="sidebar-link" type="button" data-home-filter="anime">
+          <i class="fa-solid fa-tv"></i>
+          <span>Anime</span>
+        </button>
+
+        <button class="sidebar-link" type="button" data-home-filter="manga">
+          <i class="fa-solid fa-book-open"></i>
+          <span>Manga</span>
+        </button>
+
+        <button class="sidebar-link" type="button" data-home-filter="posts">
+          <i class="fa-regular fa-square-plus"></i>
+          <span>Posts</span>
+        </button>
+
+        <button class="sidebar-link" type="button" data-home-filter="threads">
+          <i class="fa-regular fa-comments"></i>
+          <span>Threads</span>
+        </button>
+
+        <button class="sidebar-link" type="button" data-home-filter="reviews">
+          <i class="fa-solid fa-pen-nib"></i>
+          <span>Reviews</span>
+        </button>
+      </section>
+
+      <div class="sidebar-divider"></div>
+
+      <section class="sidebar-block">
+        <p class="sidebar-label">People</p>
+
+        <button class="sidebar-link" type="button" data-home-filter="users">
+          <i class="fa-regular fa-user"></i>
+          <span>Suggested Users</span>
+        </button>
+
+        <button class="sidebar-link" type="button" data-home-filter="following">
+          <i class="fa-solid fa-user-group"></i>
+          <span>Following</span>
+        </button>
+      </section>
+
+      <div class="sidebar-divider"></div>
+
+      <section class="sidebar-block">
+        <p class="sidebar-label">Your Realm</p>
+
+        <button class="sidebar-link" type="button" data-home-filter="watchlist">
+          <i class="fa-solid fa-list-check"></i>
+          <span>Watchlist</span>
+        </button>
+      </section>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <section class="home-main">
+
+      <!-- HERO -->
+      <section class="home-hero realm-glass" id="featuredHero">
+        <div class="hero-gradient"></div>
+
+        <div class="hero-copy">
+          <p class="realm-label">REALM HOME</p>
+
+          <h1 id="featuredHeroTitle">
+            Discover anime, manga, posts, threads, reviews, and users.
+          </h1>
+
+          <p id="featuredHeroDesc">
+            Search everything in one place. Find discussions, reviews, profiles,
+            anime, manga, and what people are watching right now.
+          </p>
+
+          <div class="hero-actions">
+            <button class="primary-btn" type="button" id="heroOpenBtn">
+              <i class="fa-solid fa-play"></i>
+              <span>Open Featured</span>
+            </button>
+
+            <button class="secondary-btn" type="button" data-home-filter="trending">
+              <i class="fa-solid fa-fire"></i>
+              <span>Trending</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="home-search-card">
+          <div class="home-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+              type="text"
+              id="homeSearchInput"
+              placeholder="Search anime, manga, posts, threads, reviews, usernames..."
+              autocomplete="off"
+            />
+
+            <button type="button" id="homeSearchClearButton" aria-label="Clear search">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <div class="home-search-tags">
+            <button type="button" data-quick-search="Solo Leveling">Solo Leveling</button>
+            <button type="button" data-quick-search="One Piece">One Piece</button>
+            <button type="button" data-quick-search="review">Reviews</button>
+            <button type="button" data-quick-search="@">Users</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOBILE CATEGORY BAR -->
+      <section class="mobile-category-bar realm-glass">
+        <button class="mobile-filter active-mobile-filter" type="button" data-home-filter="all">For You</button>
+        <button class="mobile-filter" type="button" data-home-filter="trending">Trending</button>
+        <button class="mobile-filter" type="button" data-home-filter="anime">Anime</button>
+        <button class="mobile-filter" type="button" data-home-filter="manga">Manga</button>
+        <button class="mobile-filter" type="button" data-home-filter="posts">Posts</button>
+        <button class="mobile-filter" type="button" data-home-filter="threads">Threads</button>
+        <button class="mobile-filter" type="button" data-home-filter="reviews">Reviews</button>
+        <button class="mobile-filter" type="button" data-home-filter="users">Users</button>
+      </section>
+
+      <!-- STATUS -->
+      <section class="home-status-row">
+        <div>
+          <h2 id="homeViewTitle">For You</h2>
+          <p id="homeViewSubtitle">A mixed feed from across REALM.</p>
+        </div>
+
+        <button class="refresh-home-btn" type="button" id="refreshHomeButton">
+          <i class="fa-solid fa-rotate"></i>
+          <span>Refresh</span>
+        </button>
+      </section>
+
+      <!-- SEARCH RESULTS -->
+      <section class="search-results-section realm-glass" id="searchResultsSection">
+        <div class="section-heading">
+          <div>
+            <p class="realm-label">SEARCH RESULTS</p>
+            <h2 id="searchResultsTitle">Results</h2>
+          </div>
+
+          <span id="searchResultsCount">0 found</span>
+        </div>
+
+        <div class="search-results-grid" id="searchResultsGrid"></div>
+      </section>
+
+      <!-- FULL FILTER VIEW -->
+      <section class="filter-view-section realm-glass" id="filterViewSection">
+        <div class="section-heading">
+          <div>
+            <p class="realm-label" id="filterViewLabel">VIEW</p>
+            <h2 id="filterViewTitle">For You</h2>
+          </div>
+
+          <span id="filterViewCount">0 items</span>
+        </div>
+
+        <div class="filter-view-grid" id="filterViewGrid"></div>
+      </section>
+
+      <!-- MAIN FEED -->
+      <section class="home-feed-grid" id="homeFeedGrid">
+
+        <!-- LEFT MAIN FEED -->
+        <div class="feed-column">
+
+          <!-- ACTIVITY FEED -->
+          <section class="home-section realm-glass" data-section="activity">
+            <div class="section-heading">
+              <div>
+                <p class="realm-label">FOR YOU</p>
+                <h2>Mixed Activity Feed</h2>
+              </div>
+            </div>
+
+            <div class="social-list" id="activityFeedList"></div>
+          </section>
+
+          <!-- TRENDING ANIME -->
+          <section class="home-section realm-glass" data-section="trending">
+            <div class="section-heading">
+              <div>
+                <p class="realm-label">TRENDING</p>
+                <h2>Trending Anime</h2>
+              </div>
+
+              <button class="section-see-btn" type="button" data-home-filter="trending">
+                See all
+              </button>
+            </div>
+
+            <div class="media-row" id="trendingAnimeRow">
+              <div class="loading-card">Loading trending anime...</div>
+            </div>
+          </section>
+
+          <!-- MOOD PICKS -->
+          <section class="home-section realm-glass">
+            <div class="section-heading">
+              <div>
+                <p class="realm-label">MOOD PICKS</p>
+                <h2>What do you want today?</h2>
+              </div>
+            </div>
+
+            <div class="mood-grid">
+              <button type="button" data-quick-search="action anime">
+                <i class="fa-solid fa-fire"></i>
+                Action
+              </button>
+
+              <button type="button" data-quick-search="romance anime">
+                <i class="fa-solid fa-heart"></i>
+                Romance
+              </button>
+
+              <button type="button" data-quick-search="dark fantasy manga">
+                <i class="fa-solid fa-moon"></i>
+                Dark Fantasy
+              </button>
+
+              <button type="button" data-quick-search="comedy anime">
+                <i class="fa-solid fa-face-laugh"></i>
+                Comedy
+              </button>
+            </div>
+          </section>
+
+          <!-- POSTS -->
+          <section class="home-section realm-glass" data-section="posts">
+            <div class="section-heading">
+              <div>
+                <p class="realm-label">POSTS</p>
+                <h2>Latest Posts</h2>
+              </div>
+
+              <button class="section-see-btn" type="button" data-home-filter="posts">
+                See all
+              </button>
+            </div>
+
+            <div class="social-list" id="latestPostsList"></div>
+          </section>
+
+          <!-- THREADS -->
+          <section class="home-section realm-glass" data-section="threads">
+            <div class="section-heading">
+              <div>
+                <p class="realm-label">THREADS</p>
+                <h2>Hot Threads</h2>
+              </div>
+
+              <button class="section-see-btn" type="button" data-home-filter="threads">
+                See all
+              </button>
+            </div>
+
+            <div class="social-list" id="threadsList"></div>
+          </section>
+
+          <!-- REVIEWS -->
+          <section class="home-section realm-glass" data-section="reviews">
+            <div class="section-heading">
+              <div>
+                <p class="realm-label">REVIEWS</p>
+                <h2>Recent Reviews</h2>
+              </div>
+
+              <button class="section-see-btn" type="button" data-home-filter="reviews">
+                See all
+              </button>
+            </div>
+
+            <div class="review-list" id="reviewsList"></div>
+          </section>
+
+        </div>
+
+        <!-- RIGHT FEED -->
+        <aside class="right-column">
+
+          <!-- MANGA -->
+          <section class="home-section realm-glass" data-section="manga">
+            <div class="section-heading">
+              <div>
+                <p class="realm-label">MANGA</p>
+                <h2>Popular Manga</h2>
+              </div>
+
+              <button class="section-see-btn" type="button" data-home-filter="manga">
+                See all
+              </button>
+            </div>
+
+            <div class="small-media-list" id="popularMangaList">
+              <div class="loading-card">Loading manga...</div>
+            </div>
+          </section>
+
+          <!-- RANKINGS -->
+          <section class="home-section realm-glass">
+            <div class="section-heading">
+              <div>
+                <p class="realm-label">RANKINGS</p>
+                <h2>Most Discussed</h2>
+              </div>
+            </div>
+
+            <div class="ranking-list" id="rankingList"></div>
+          </section>
+
+          <!-- USERS -->
+          <section class="home-section realm-glass" data-section="users">
+            <div class="section-heading">
+              <div>
+                <p class="realm-label">USERS</p>
+                <h2>Suggested Users</h2>
+              </div>
+
+              <button class="section-see-btn" type="button" data-home-filter="users">
+                See all
+              </button>
+            </div>
+
+            <div class="user-list" id="suggestedUsersList"></div>
+          </section>
+
+          <!-- WATCHLIST -->
+          <section class="home-section realm-glass" data-section="watchlist">
+            <div class="section-heading">
+              <div>
+                <p class="realm-label">YOUR LIST</p>
+                <h2>Continue</h2>
+              </div>
+
+              <button class="section-see-btn" type="button" data-home-filter="watchlist">
+                See all
+              </button>
+            </div>
+
+            <div class="small-media-list" id="watchlistList"></div>
+          </section>
+
+          <!-- CONTROVERSIAL -->
+          <section class="home-section realm-glass" data-section="controversial">
+            <div class="section-heading">
+              <div>
+                <p class="realm-label">DEBATE</p>
+                <h2>Controversial Takes</h2>
+              </div>
+
+              <button class="section-see-btn" type="button" data-home-filter="controversial">
+                See all
+              </button>
+            </div>
+
+            <div class="social-list" id="controversialList"></div>
+          </section>
+
+        </aside>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- MEDIA DETAILS MODAL -->
+  <section class="realm-modal" id="mediaDetailsModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="media"></div>
+
+    <article class="media-modal-box realm-glass">
+      <button class="modal-close-btn" type="button" data-close-modal="media">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="media-modal-banner" id="mediaModalBanner"></div>
+
+      <div class="media-modal-content">
+        <div class="media-modal-poster-wrap">
+          <img id="mediaModalPoster" src="" alt="Poster" />
+        </div>
+
+        <div class="media-modal-info">
+          <p class="realm-label" id="mediaModalType">ANIME</p>
+          <h2 id="mediaModalTitle">Title</h2>
+
+          <div class="media-modal-meta" id="mediaModalMeta"></div>
+
+          <p class="media-modal-desc" id="mediaModalDesc">Loading...</p>
+
+          <div class="genre-row" id="mediaModalGenres"></div>
+
+          <div class="modal-actions-row" id="mediaStatusActions"></div>
+
+          <div class="user-review-box">
+            <h3>Your Rating & Review</h3>
+
+            <div class="rating-row">
+              <label for="mediaUserRating">Rating</label>
+              <select id="mediaUserRating">
+                <option value="">Select</option>
+                <option value="10">10 - Masterpiece</option>
+                <option value="9">9 - Amazing</option>
+                <option value="8">8 - Great</option>
+                <option value="7">7 - Good</option>
+                <option value="6">6 - Fine</option>
+                <option value="5">5 - Average</option>
+                <option value="4">4 - Weak</option>
+                <option value="3">3 - Bad</option>
+                <option value="2">2 - Very Bad</option>
+                <option value="1">1 - Terrible</option>
+              </select>
+            </div>
+
+            <textarea id="mediaUserReview" placeholder="Write your review..."></textarea>
+
+            <button class="primary-btn" type="button" id="saveMediaReviewBtn">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span>Save Review</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- COMMENTS MODAL -->
+  <section class="realm-modal" id="commentsModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="comments"></div>
+
+    <article class="comments-modal-box realm-glass">
+      <button class="modal-close-btn" type="button" data-close-modal="comments">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="comments-header">
+        <p class="realm-label">COMMENTS</p>
+        <h2 id="commentsModalTitle">Comments</h2>
+      </div>
+
+      <div class="comment-preview" id="commentPreview"></div>
+
+      <div class="comments-list" id="commentsList"></div>
+
+      <div class="comment-input-box">
+        <textarea id="commentInput" placeholder="Write a comment..."></textarea>
+
+        <button class="primary-btn" type="button" id="sendCommentBtn">
+          <i class="fa-solid fa-paper-plane"></i>
+          <span>Comment</span>
+        </button>
+      </div>
+    </article>
+  </section>
+
+  <!-- PEOPLE MODAL -->
+  <section class="realm-modal" id="peopleModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="people"></div>
+
+    <article class="people-modal-box realm-glass">
+      <button class="modal-close-btn" type="button" data-close-modal="people">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="comments-header">
+        <p class="realm-label" id="peopleModalLabel">PEOPLE</p>
+        <h2 id="peopleModalTitle">People</h2>
+      </div>
+
+      <div class="user-list" id="peopleModalList"></div>
+    </article>
+  </section>
+
+  <!-- TOAST -->
+  <div class="home-toast" id="homeToast">Done</div>
+
+  <!-- GLOBAL THEME JS -->
+  <script src="../../components/global-theme/global-theme.js"></script>
+
+  <!-- SHARED NAVBAR JS -->
+  <script src="../../components/navigation-bar/navbar.js"></script>
+
+
+
+  <!-- HOME JS -->
+  <script src="./Home.js"></script>
+</body>
+</html>

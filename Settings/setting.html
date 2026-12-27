@@ -1,0 +1,589 @@
+\<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<!-- BASIC PAGE SETUP -->
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings | REALM</title>
+<!-- FONT AWESOME -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<!-- GLOBAL THEME CSS -->
+<link href="../components/global-theme/global-theme.css" rel="stylesheet"/>
+<!-- SHARED NAVBAR CSS -->
+<link href="../components/navigation-bar/navbar.css" rel="stylesheet"/>
+<!-- SETTINGS CSS -->
+<link href="./setting.css" rel="stylesheet"/>
+</head>
+<body data-page="settings">
+<!-- SHARED NAVBAR -->
+<div id="navbar-container"></div>
+<!-- SETTINGS PAGE -->
+<main class="settings-shell">
+<!-- LEFT SIDEBAR -->
+<aside class="settings-sidebar realm-glass">
+<section class="settings-user-card">
+<img alt="Profile" id="settingsSidebarAvatar" src="../images/profile.jpg"/>
+<div>
+<strong id="settingsSidebarName">Realm User</strong>
+<span id="settingsSidebarHandle">@username</span>
+</div>
+</section>
+<section class="settings-nav">
+<button class="settings-nav-btn active-settings-nav" data-scroll-target="account-section" type="button">
+<i class="fa-regular fa-user"></i>
+<span>Account</span>
+</button>
+<button class="settings-nav-btn" data-scroll-target="privacy-section" type="button">
+<i class="fa-solid fa-shield-halved"></i>
+<span>Privacy</span>
+</button>
+<button class="settings-nav-btn" data-scroll-target="notifications-section" type="button">
+<i class="fa-regular fa-bell"></i>
+<span>Notifications</span>
+</button>
+<button class="settings-nav-btn" data-scroll-target="content-section" type="button">
+<i class="fa-solid fa-layer-group"></i>
+<span>Content</span>
+</button>
+<button class="settings-nav-btn" data-scroll-target="blocked-section" type="button">
+<i class="fa-solid fa-ban"></i>
+<span>Blocked / Muted</span>
+</button>
+
+<button class="settings-nav-btn" data-scroll-target="security-section" type="button">
+<i class="fa-solid fa-lock"></i>
+<span>Security</span>
+</button>
+<button class="settings-nav-btn" data-scroll-target="support-section" type="button">
+<i class="fa-regular fa-circle-question"></i>
+<span>Support</span>
+</button>
+<button class="settings-nav-btn" data-scroll-target="about-section" type="button">
+<i class="fa-solid fa-circle-info"></i>
+<span>About</span>
+</button>
+</section>
+</aside>
+<!-- MAIN CONTENT -->
+<section class="settings-main">
+<!-- NO RESULTS -->
+<p class="settings-no-results" id="settingsNoResults">
+        No setting found.
+      </p>
+<!-- SETTINGS GRID -->
+<section class="settings-grid" id="settingsGrid">
+<!-- ACCOUNT -->
+<article class="settings-card realm-glass wide-card account-card" data-search="account profile name username handle bio avatar banner gender custom gender email visibility" data-settings-feature="" id="account-section">
+<div class="card-heading">
+<div>
+<p class="realm-label">ACCOUNT</p>
+<h2>Profile Settings</h2>
+</div>
+<span class="settings-pill">Saved to profile</span>
+</div>
+<div class="account-layout">
+<!-- PROFILE PREVIEW -->
+<div class="profile-preview-card">
+<div class="profile-banner-preview" id="profileBannerPreview"></div>
+<div class="profile-avatar-wrap">
+<img alt="Profile preview" id="profileAvatarPreview" src="../images/profile.jpg"/>
+</div>
+<strong id="profileNamePreview">Realm User</strong>
+<span id="profileHandlePreview">@username</span>
+<p id="profileBioPreview">Anime and manga explorer.</p>
+<div class="profile-meta-row">
+<span id="profileGenderPreview">Gender hidden</span>
+<span id="profileVisibilityPreview">Public</span>
+</div>
+<div class="profile-preview-actions">
+<label class="secondary-btn upload-btn" for="avatarUploadInput">
+<i class="fa-solid fa-cloud-arrow-up"></i>
+<span>Avatar</span>
+<input accept="image/*" hidden="" id="avatarUploadInput" type="file"/>
+</label>
+<label class="secondary-btn upload-btn" for="bannerUploadInput">
+<i class="fa-solid fa-image"></i>
+<span>Banner</span>
+<input accept="image/*" hidden="" id="bannerUploadInput" type="file"/>
+</label>
+</div>
+<button class="danger-text-btn" id="removeProfileImagesBtn" type="button">
+                Remove images
+              </button>
+</div>
+<!-- PROFILE FORM -->
+<div class="settings-form-grid profile-form-grid">
+<label class="input-group">
+<span>Display Name</span>
+<input id="displayNameInput" maxlength="32" placeholder="Realm User" type="text"/>
+</label>
+<label class="input-group">
+<span>Username / Handle</span>
+<input id="handleInput" maxlength="24" placeholder="@username" type="text"/>
+</label>
+<label class="input-group">
+<span>Email</span>
+<input id="emailInput" placeholder="example@email.com" type="email"/>
+</label>
+<label class="input-group">
+<span>Gender</span>
+<select id="genderSelect">
+<option value="">Prefer not to say</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="non-binary">Non-binary</option>
+<option value="custom">Custom</option>
+</select>
+</label>
+<label class="input-group full-input custom-gender-field" id="customGenderField">
+<span>Custom Gender Label</span>
+<input id="customGenderInput" maxlength="32" placeholder="Write your custom label" type="text"/>
+</label>
+<label class="input-group full-input">
+<span>
+                  Bio
+                  <small id="bioCounter">0 / 180</small>
+</span>
+<textarea id="bioInput" maxlength="180" placeholder="Write something about yourself..."></textarea>
+</label>
+<label class="input-group">
+<span>Profile Visibility</span>
+<select id="profileVisibilitySelect">
+<option value="public">Public</option>
+<option value="followers">Followers only</option>
+<option value="private">Private</option>
+</select>
+</label>
+<div class="profile-save-note">
+<i class="fa-solid fa-circle-info"></i>
+<span>Changes are previewed live. Use the bottom save bar to apply them.</span>
+</div>
+</div>
+</div>
+</article>
+<!-- PRIVACY -->
+<article class="settings-card realm-glass" data-search="privacy private public profile list messages followers online status reviews anime manga" data-settings-feature="" id="privacy-section">
+<div class="card-heading">
+<div>
+<p class="realm-label">PRIVACY</p>
+<h2>Who can see you?</h2>
+</div>
+</div>
+<div class="toggle-list">
+<label class="toggle-row">
+<span>
+<strong>Show anime list</strong>
+<small>Profile can show your anime watchlist.</small>
+</span>
+<input data-setting-group="privacy" data-setting-key="showAnimeList" type="checkbox"/>
+</label>
+<label class="toggle-row">
+<span>
+<strong>Show manga list</strong>
+<small>Profile can show your manga list.</small>
+</span>
+<input data-setting-group="privacy" data-setting-key="showMangaList" type="checkbox"/>
+</label>
+<label class="toggle-row">
+<span>
+<strong>Show reviews</strong>
+<small>Profile can show your anime and manga reviews.</small>
+</span>
+<input data-setting-group="privacy" data-setting-key="showReviews" type="checkbox"/>
+</label>
+<label class="toggle-row">
+<span>
+<strong>Allow messages</strong>
+<small>Controls whether users can message you when DMs are active.</small>
+</span>
+<input data-setting-group="privacy" data-setting-key="allowMessages" type="checkbox"/>
+</label>
+<label class="toggle-row">
+<span>
+<strong>Show online status</strong>
+<small>Profile and future chat can show when you are active.</small>
+</span>
+<input data-setting-group="privacy" data-setting-key="showOnlineStatus" type="checkbox"/>
+</label>
+</div>
+</article>
+<!-- NOTIFICATIONS -->
+<article class="settings-card realm-glass" data-search="notifications likes comments replies followers messages anime manga updates component folder notification settings" data-settings-feature="" id="notifications-section">
+<div class="card-heading">
+<div>
+<p class="realm-label">NOTIFICATIONS</p>
+<h2>Activity Alerts</h2>
+</div>
+<span class="settings-pill">Component-ready</span>
+</div>
+<div class="toggle-list">
+<label class="toggle-row">
+<span>
+<strong>Likes</strong>
+<small>Allow like notifications.</small>
+</span>
+<input data-setting-group="notifications" data-setting-key="likes" type="checkbox"/>
+</label>
+<label class="toggle-row">
+<span>
+<strong>Comments</strong>
+<small>Allow comment notifications.</small>
+</span>
+<input data-setting-group="notifications" data-setting-key="comments" type="checkbox"/>
+</label>
+<label class="toggle-row">
+<span>
+<strong>Thread replies</strong>
+<small>Allow notifications when someone replies to your thread.</small>
+</span>
+<input data-setting-group="notifications" data-setting-key="threadReplies" type="checkbox"/>
+</label>
+<label class="toggle-row">
+<span>
+<strong>New followers</strong>
+<small>Allow follower notifications.</small>
+</span>
+<input data-setting-group="notifications" data-setting-key="followers" type="checkbox"/>
+</label>
+<label class="toggle-row">
+<span>
+<strong>Anime / Manga updates</strong>
+<small>Allow updates for saved titles.</small>
+</span>
+<input data-setting-group="notifications" data-setting-key="mediaUpdates" type="checkbox"/>
+</label>
+</div>
+<p class="card-note">
+            Your future <strong>components/notifications</strong> folder should read
+            <code>realm-settings-notifications</code> before showing alerts.
+          </p>
+</article>
+<!-- CONTENT -->
+<article class="settings-card realm-glass wide-card" data-search="content preferences anime manga home feed recommendations spoilers sensitive safety search threads" data-settings-feature="" id="content-section">
+<div class="card-heading">
+<div>
+<p class="realm-label">CONTENT</p>
+<h2>Content Preferences</h2>
+</div>
+<span class="settings-pill">Safety filters</span>
+</div>
+<div class="settings-form-grid">
+
+
+
+
+
+
+<label class="toggle-row full-input">
+<span>
+<strong>Safe search</strong>
+<small>Hide adult or unsafe Anime/Manga search results.</small>
+</span>
+<input data-setting-group="content" data-setting-key="safeSearch" type="checkbox"/>
+</label>
+<label class="toggle-row full-input">
+<span>
+<strong>Hide 18+ / NSFW content</strong>
+<small>Adult content stays hidden for this account.</small>
+</span>
+<input checked="" data-setting-group="content" data-setting-key="hideAdultContent" disabled="" type="checkbox"/>
+</label>
+<label class="toggle-row full-input">
+<span>
+<strong>Blur sensitive thumbnails</strong>
+<small>Blur thumbnails that may contain sensitive material.</small>
+</span>
+<input data-setting-group="content" data-setting-key="blurSensitive" type="checkbox"/>
+</label>
+<label class="toggle-row full-input">
+<span>
+<strong>Show content warnings</strong>
+<small>Show a warning before spoiler or sensitive discussions.</small>
+</span>
+<input data-setting-group="content" data-setting-key="showContentWarnings" type="checkbox"/>
+</label>
+<label class="toggle-row full-input">
+<span>
+<strong>Hide unknown-rated results</strong>
+<small>Hide Anime/Manga cards when the rating is unknown.</small>
+</span>
+<input data-setting-group="content" data-setting-key="hideUnknownRated" type="checkbox"/>
+</label>
+</div>
+</article>
+<!-- BLOCKED / MUTED -->
+<article class="settings-card realm-glass wide-card" data-search="blocked muted users words spoilers tags hide block mute search count list profile open account" data-settings-feature="" id="blocked-section">
+<div class="card-heading">
+<div>
+<p class="realm-label">BLOCKED / MUTED</p>
+<h2>Control what you see</h2>
+</div>
+<span class="settings-pill">Searchable lists</span>
+</div>
+<div class="blocked-toolbar">
+<label class="input-group blocked-search-field">
+<span>Search blocked users or muted words</span>
+<input id="blockMuteSearchInput" placeholder="Search..." type="text"/>
+</label>
+<div class="count-grid">
+<div class="count-card">
+<strong id="blockedCount">0</strong>
+<span>Blocked users</span>
+</div>
+<div class="count-card">
+<strong id="mutedCount">0</strong>
+<span>Muted words</span>
+</div>
+</div>
+</div>
+<div class="blocked-muted-layout">
+<section class="list-panel">
+<div class="mini-title-row">
+<div>
+<h3>Blocked Accounts</h3>
+<p>Click a user row to open their profile.</p>
+</div>
+</div>
+<div class="mini-input-row">
+<input id="blockedUserInput" placeholder="@username to block" type="text"/>
+<button class="primary-btn" id="addBlockedUserBtn" type="button">Add</button>
+</div>
+<div class="blocked-user-list" id="blockedUsersList"></div>
+</section>
+<section class="list-panel">
+<div class="mini-title-row">
+<div>
+<h3>Muted Words</h3>
+<p>Hide words, tags, or spoiler terms.</p>
+</div>
+</div>
+<div class="mini-input-row">
+<input id="mutedWordInput" placeholder="Muted word or spoiler tag" type="text"/>
+<button class="primary-btn" id="addMutedWordBtn" type="button">Add</button>
+</div>
+<div class="muted-word-list" id="mutedWordsList"></div>
+</section>
+</div>
+</article>
+<!-- DATA -->
+
+<!-- SECURITY -->
+<article class="settings-card realm-glass" data-search="security password login sessions two factor backend auth jwt" data-settings-feature="" id="security-section">
+<div class="card-heading">
+<div>
+<p class="realm-label">SECURITY</p>
+<h2>Security</h2>
+</div>
+<span class="settings-pill">Backend required</span>
+</div>
+
+
+
+<div class="security-action-list">
+<button class="security-action-row" data-security-action="password" type="button">
+<i class="fa-solid fa-key"></i>
+<span>
+<strong>Change password</strong>
+<small>Update your login password securely.</small>
+</span>
+<b>Open</b>
+</button>
+<button class="security-action-row" data-security-action="twoFactor" type="button">
+<i class="fa-solid fa-mobile-screen"></i>
+<span>
+<strong>Two-factor authentication</strong>
+<small>Enable or disable extra login protection.</small>
+</span>
+<b id="twoFactorStatusPill">Off</b>
+</button>
+<button class="security-action-row" data-security-action="sessions" type="button">
+<i class="fa-solid fa-laptop"></i>
+<span>
+<strong>Login sessions</strong>
+<small>View your current active login session.</small>
+</span>
+<b>View</b>
+</button>
+<button class="security-action-row danger-security-row" data-security-action="deleteAccount" type="button">
+<i class="fa-solid fa-trash"></i>
+<span>
+<strong>Delete account</strong>
+<small>Permanently remove your REALM account.</small>
+</span>
+<b>Delete</b>
+</button>
+</div>
+<p class="card-note">
+            These actions are connected to the backend profile/security routes.
+          </p>
+</article>
+<!-- SUPPORT -->
+<article class="settings-card realm-glass" data-search="support help report bug feedback feature request contact rules" data-settings-feature="" id="support-section">
+<div class="card-heading">
+<div>
+<p class="realm-label">SUPPORT</p>
+<h2>Help &amp; Feedback</h2>
+</div>
+</div>
+<div class="support-list">
+<button data-support-action="bug" type="button">
+<i class="fa-solid fa-bug"></i>
+<span>Report a bug</span>
+</button>
+<button data-support-action="feature" type="button">
+<i class="fa-solid fa-lightbulb"></i>
+<span>Request a feature</span>
+</button>
+<button data-support-action="rules" type="button">
+<i class="fa-solid fa-scale-balanced"></i>
+<span>Community rules</span>
+</button>
+<button data-support-action="contact" type="button">
+<i class="fa-solid fa-envelope"></i>
+<span>Contact support</span>
+</button>
+</div>
+</article>
+<!-- ABOUT -->
+<article class="settings-card realm-glass wide-card about-card" data-search="about realm website anime manga social platform project backend api portfolio" data-settings-feature="" id="about-section">
+<div class="card-heading">
+<div>
+<p class="realm-label">ABOUT</p>
+<h2>About REALM</h2>
+</div>
+<span class="settings-pill">Frontend prototype</span>
+</div>
+<div class="about-content">
+<section class="about-intro">
+<h3>What is REALM?</h3>
+<p>
+                REALM is a social anime and manga platform where users can track titles,
+                build profiles, post reviews, create posts, join threads, follow people,
+                and customize the full website experience.
+              </p>
+</section>
+<div class="about-grid">
+<div>
+<strong>Core idea</strong>
+<span>Anime + Manga tracking with social features</span>
+</div>
+<div>
+<strong>Current build</strong>
+<span>Backend-connected profile and settings</span>
+</div>
+<div>
+<strong>Data source</strong>
+<span>Anime/Manga info through public APIs</span>
+</div>
+<div>
+<strong>Backend plan</strong>
+<span>Node.js + SQLite now, backend-ready later</span>
+</div>
+<div>
+<strong>Future features</strong>
+<span>Accounts, DMs, notifications, saved profiles</span>
+</div>
+<div>
+<strong>Content policy</strong>
+<span>No pirated anime/manga hosting</span>
+</div>
+<div>
+<strong>Customization</strong>
+<span>Global themes, cards, gradients, effects</span>
+</div>
+<div>
+<strong>Version</strong>
+<span>REALM v0.1</span>
+</div>
+</div>
+<p class="card-note">REALM is now moving from local-only data into backend-connected accounts, profile settings, privacy, followers, posts, and messages.</p>
+</div>
+</article>
+</section>
+</section>
+</main>
+<!-- DISCORD-STYLE UNSAVED CHANGES BAR -->
+<section aria-live="polite" class="unsaved-bar" id="unsavedChangesBar">
+<div>
+<strong>Careful — you have unsaved changes.</strong>
+<span>Save to apply them, or discard to restore the last saved version.</span>
+</div>
+<div class="unsaved-actions">
+<button class="discard-btn" id="discardChangesBtn" type="button">
+        Discard Changes
+      </button>
+<button class="save-changes-btn" id="saveChangesBtn" type="button">
+        Save Changes
+      </button>
+</div>
+</section>
+<!-- TOAST -->
+
+<!-- SECURITY MODALS -->
+<div aria-hidden="true" class="settings-modal" id="changePasswordModal">
+<div class="settings-modal-box realm-glass">
+<button class="settings-modal-close" data-close-modal="changePasswordModal" type="button">×</button>
+<p class="realm-label">SECURITY</p>
+<h2>Change password</h2>
+<label class="input-group full-input">
+<span>Current Password</span>
+<input autocomplete="current-password" id="currentPasswordInput" placeholder="Enter current password" type="password"/>
+</label>
+<label class="input-group full-input">
+<span>New Password</span>
+<input autocomplete="new-password" id="newPasswordInput" placeholder="At least 8 characters" type="password"/>
+</label>
+<label class="input-group full-input">
+<span>Confirm New Password</span>
+<input autocomplete="new-password" id="confirmPasswordInput" placeholder="Repeat new password" type="password"/>
+</label>
+<button class="primary-btn modal-submit-btn" id="submitPasswordChangeBtn" type="button">Update Password</button>
+</div>
+</div>
+<div aria-hidden="true" class="settings-modal" id="twoFactorModal">
+<div class="settings-modal-box realm-glass">
+<button class="settings-modal-close" data-close-modal="twoFactorModal" type="button">×</button>
+<p class="realm-label">SECURITY</p>
+<h2>Two-factor authentication</h2>
+<p class="modal-help-text" id="twoFactorModalText">Two-factor authentication is currently off.</p>
+<button class="primary-btn modal-submit-btn" id="toggleTwoFactorBtn" type="button">Enable 2FA</button>
+</div>
+</div>
+<div aria-hidden="true" class="settings-modal" id="sessionsModal">
+<div class="settings-modal-box realm-glass">
+<button class="settings-modal-close" data-close-modal="sessionsModal" type="button">×</button>
+<p class="realm-label">SECURITY</p>
+<h2>Login sessions</h2>
+<div class="sessions-list" id="sessionsList">
+<p class="empty-list">Loading sessions...</p>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="settings-modal" id="deleteAccountModal">
+<div class="settings-modal-box realm-glass danger-modal-box">
+<button class="settings-modal-close" data-close-modal="deleteAccountModal" type="button">×</button>
+<p class="realm-label">DANGER ZONE</p>
+<h2>Delete account</h2>
+<p class="modal-help-text">Type <strong>DELETE</strong> and enter your password to permanently delete this account.</p>
+<label class="input-group full-input">
+<span>Password</span>
+<input autocomplete="current-password" id="deleteAccountPasswordInput" placeholder="Enter password" type="password"/>
+</label>
+<label class="input-group full-input">
+<span>Confirm</span>
+<input id="deleteAccountConfirmInput" placeholder="Type DELETE" type="text"/>
+</label>
+<button class="danger-btn modal-submit-btn" id="submitDeleteAccountBtn" type="button">Delete Account</button>
+</div>
+</div>
+<div class="settings-toast" id="settingsToast">Saved</div>
+<!-- GLOBAL THEME JS -->
+<script src="../components/global-theme/global-theme.js"></script>
+<!-- SHARED NAVBAR JS -->
+<script src="../components/navigation-bar/navbar.js"></script>
+<script src="../components/auth-guard/auth-guard.js"></script>
+<!-- SETTINGS JS -->
+<script src="./setting.js"></script>
+</body>
+</html>

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- BASIC PAGE SETUP -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>REALM — Threads</title>
+
+  <!-- GLOBAL THEME CSS -->
+  <link rel="stylesheet" href="../../components/global-theme/global-theme.css" />
+
+  <!-- SHARED NAVBAR CSS -->
+  <link rel="stylesheet" href="../../components/navigation-bar/navbar.css" />
+
+  <!-- THREADS CSS -->
+  <link rel="stylesheet" href="./threads.css" />
+</head>
+
+<body data-page="threads">
+
+  <!-- ================================
+       BACKGROUND GLOWS
+  ================================ -->
+  <div class="page-glow glow-one"></div>
+  <div class="page-glow glow-two"></div>
+
+  <!-- ================================
+       SHARED NAVBAR
+  ================================ -->
+  <div id="navbar-container"></div>
+
+  <!-- ================================
+       MAIN THREADS LAYOUT
+  ================================ -->
+  <main class="threads-layout">
+
+    <!-- ================================
+         LEFT SIDEBAR
+    ================================ -->
+    <aside class="left-sidebar">
+
+      <!-- PROFILE CARD -->
+      <section class="sidebar-profile">
+        <img id="threadsSidebarAvatar" src="../../images/profile.jpg" alt="Your profile" />
+
+        <div>
+          <strong id="threadsSidebarName">Realm User</strong>
+          <span id="threadsSidebarHandle">@username</span>
+        </div>
+      </section>
+
+      <!-- SOCIAL NAVIGATION -->
+      <nav class="sidebar-nav">
+        <a class="sidebar-link" href="../Home/home.html">
+          <span>⌂</span>
+          <b>Home</b>
+        </a>
+
+        <a class="sidebar-link" href="../posts/post.html">
+          <span>✦</span>
+          <b>Posts</b>
+        </a>
+
+        <a class="sidebar-link active-sidebar-link" href="./threads.html">
+          <span>◎</span>
+          <b>Threads</b>
+        </a>
+
+        <a class="sidebar-link" href="#">
+          <span>⌕</span>
+          <b>Explore</b>
+        </a>
+
+        <a class="sidebar-link" href="#">
+          <span>☷</span>
+          <b>Following</b>
+        </a>
+
+        <a class="sidebar-link" href="#">
+          <span>◌</span>
+          <b>Notifications</b>
+        </a>
+
+        <a class="sidebar-link" href="../../Messages/messages.html">
+          <span>✉</span>
+          <b>Messages</b>
+        </a>
+
+        <a class="sidebar-link" href="#">
+          <span>▦</span>
+          <b>Communities</b>
+        </a>
+
+        <a class="sidebar-link" href="#">
+          <span>▱</span>
+          <b>Saved</b>
+        </a>
+
+        <a class="sidebar-link" href="../Anime/anime.html">
+          <span>◉</span>
+          <b>Anime</b>
+        </a>
+
+        <a class="sidebar-link" href="../Manga/Manga.html">
+          <span>▣</span>
+          <b>Manga</b>
+        </a>
+
+        <a class="sidebar-link" href="../../User%20Profile/profile.html">
+          <span>👤</span>
+          <b>Profile</b>
+        </a>
+
+        <a class="sidebar-link" href="../../Settings/setting.html">
+          <span>⚙</span>
+          <b>Settings</b>
+        </a>
+      </nav>
+
+      <!-- START THREAD BUTTON -->
+      <button class="new-thread-btn" id="newThreadButton" type="button">
+        Start a thread
+      </button>
+
+      <!-- MINI STATS -->
+      <section class="sidebar-stats">
+        <div>
+          <strong id="threadFollowingCount">128</strong>
+          <span>Following</span>
+        </div>
+
+        <div>
+          <strong id="threadFollowersCount">2.4K</strong>
+          <span>Followers</span>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ================================
+         THREADS FEED
+    ================================ -->
+    <section class="threads-feed">
+
+      <!-- FEED HEADER -->
+      <section class="feed-title">
+        <div>
+          <p class="eyebrow">REALM COMMUNITY</p>
+          <h1>Threads</h1>
+        </div>
+
+        <div class="thread-filter-tabs">
+          <button class="thread-filter-btn active-filter" type="button" data-thread-filter="for-you">
+            For you
+          </button>
+
+          <button class="thread-filter-btn" type="button" data-thread-filter="following">
+            Following
+          </button>
+
+          <button class="thread-filter-btn" type="button" data-thread-filter="trending">
+            Trending
+          </button>
+        </div>
+      </section>
+
+      <!-- THREAD COMPOSER -->
+      <section class="thread-composer" id="threadComposer">
+        <img
+          id="threadComposerAvatar"
+          src="../../images/profile.jpg"
+          alt="Your profile"
+          class="composer-avatar"
+        />
+
+        <div class="composer-main">
+          <textarea
+            id="threadTextarea"
+            placeholder="Start a thread..."
+            maxlength="500"
+          ></textarea>
+
+          <!-- IMAGE PREVIEW -->
+          <div class="thread-image-preview" id="threadImagePreview">
+            <img id="threadPreviewImage" src="" alt="Preview" />
+
+            <button type="button" id="removeThreadImageBtn">
+              ×
+            </button>
+          </div>
+
+          <!-- EMOJI PICKER -->
+          <div class="thread-emoji-picker" id="threadEmojiPicker">
+            <button type="button" data-emoji="😀">😀</button>
+            <button type="button" data-emoji="😂">😂</button>
+            <button type="button" data-emoji="😭">😭</button>
+            <button type="button" data-emoji="😍">😍</button>
+            <button type="button" data-emoji="😎">😎</button>
+            <button type="button" data-emoji="🔥">🔥</button>
+            <button type="button" data-emoji="❤️">❤️</button>
+            <button type="button" data-emoji="💀">💀</button>
+            <button type="button" data-emoji="👀">👀</button>
+            <button type="button" data-emoji="⭐">⭐</button>
+            <button type="button" data-emoji="🎉">🎉</button>
+            <button type="button" data-emoji="👍">👍</button>
+          </div>
+
+          <div class="composer-bottom">
+            <span id="characterCount">0 / 500</span>
+
+            <div class="composer-actions">
+              <label class="attachment-btn" for="threadImageInput" title="Add image">
+                ▧
+                <input type="file" id="threadImageInput" accept="image/*" hidden />
+              </label>
+
+              <button type="button" class="attachment-btn" id="threadEmojiToggleButton" title="Add emoji">
+                ☺
+              </button>
+
+              <button
+                type="button"
+                class="publish-thread-btn"
+                id="publishThreadButton"
+              >
+                Post
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEARCH EMPTY STATE -->
+      <p class="threads-no-results" id="threadsNoResults">
+        No threads found.
+      </p>
+
+      <!-- USER CREATED THREADS -->
+      <section class="created-threads-list" id="createdThreadsList"></section>
+
+      <!-- THREADS LIST -->
+      <section class="threads-list" id="threadsList">
+
+        <!-- THREAD CARD 1 -->
+        <article
+          class="thread-card"
+          data-search-item
+          data-thread-id="thread-aot-opening"
+          data-search="akira senpai attack on titan best opening episode anime discussion"
+          data-thread-type="trending"
+        >
+          <div class="thread-line">
+            <img
+              src="../../images/profile.jpg"
+              alt="Avatar"
+              class="thread-avatar"
+            />
+            <span></span>
+          </div>
+
+          <div class="thread-content">
+            <div class="thread-header">
+              <div>
+                <strong>Akira Senpai</strong>
+                <small>@akira_senpai · 12m</small>
+              </div>
+
+              <button class="thread-more-btn" type="button">•••</button>
+            </div>
+
+            <p>
+              Which anime has the best opening episode of all time?
+              <strong>Attack on Titan</strong> is still impossible to beat for me.
+            </p>
+
+            <div class="thread-tags">
+              <span>#AnimeDiscussion</span>
+              <span>#AttackOnTitan</span>
+            </div>
+
+            <div class="thread-actions">
+              <button class="like-btn" type="button" data-thread-action="like">
+                ♡ <span>428</span>
+              </button>
+
+              <button class="reply-btn" type="button" data-thread-action="reply">
+                ◌ <span>83</span>
+              </button>
+
+              <button class="repost-btn" type="button" data-thread-action="repost">
+                ↻ <span>31</span>
+              </button>
+
+              <button class="share-btn" type="button" data-thread-action="share">
+                ↗
+              </button>
+
+              <button class="save-btn" type="button" data-thread-action="save">
+                ▱
+              </button>
+            </div>
+
+            <div class="thread-replies">
+              <div class="reply-avatars">
+                <div>A</div>
+                <div>M</div>
+                <div>R</div>
+              </div>
+
+              <button class="view-replies-btn" type="button">
+                View 83 replies
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- THREAD CARD 2 -->
+        <article
+          class="thread-card"
+          data-search-item
+          data-thread-id="thread-manga-art"
+          data-search="manga archive beautiful art slow emotional storytelling vagabond frieren recommendations"
+          data-thread-type="for-you"
+        >
+          <div class="thread-line">
+            <div class="thread-avatar letter-avatar">M</div>
+            <span></span>
+          </div>
+
+          <div class="thread-content">
+            <div class="thread-header">
+              <div>
+                <strong>Manga Archive</strong>
+                <small>@manga_archive · 38m</small>
+              </div>
+
+              <button class="thread-more-btn" type="button">•••</button>
+            </div>
+
+            <p>
+              I need more manga recommendations with beautiful art and slow emotional storytelling.
+              Something with the mood of <strong>Vagabond</strong> or <strong>Frieren</strong>.
+            </p>
+
+            <div class="thread-actions">
+              <button class="like-btn" type="button" data-thread-action="like">
+                ♡ <span>891</span>
+              </button>
+
+              <button class="reply-btn" type="button" data-thread-action="reply">
+                ◌ <span>147</span>
+              </button>
+
+              <button class="repost-btn" type="button" data-thread-action="repost">
+                ↻ <span>56</span>
+              </button>
+
+              <button class="share-btn" type="button" data-thread-action="share">
+                ↗
+              </button>
+
+              <button class="save-btn" type="button" data-thread-action="save">
+                ▱
+              </button>
+            </div>
+
+            <div class="thread-replies">
+              <div class="reply-avatars">
+                <div>K</div>
+                <div>N</div>
+              </div>
+
+              <button class="view-replies-btn" type="button">
+                View 147 replies
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- THREAD CARD 3 -->
+        <article
+          class="thread-card"
+          data-search-item
+          data-thread-id="thread-haikyuu"
+          data-search="rin watches comfort anime haikyuu weekend rewatch"
+          data-thread-type="following"
+        >
+          <div class="thread-line">
+            <div class="thread-avatar letter-avatar">R</div>
+          </div>
+
+          <div class="thread-content">
+            <div class="thread-header">
+              <div>
+                <strong>Rin Watches</strong>
+                <small>@rinwatches · 1h</small>
+              </div>
+
+              <button class="thread-more-btn" type="button">•••</button>
+            </div>
+
+            <p>
+              Current comfort anime: <strong>Haikyuu!!</strong>.
+              Every time I watch it, I want to start training volleyball immediately.
+            </p>
+
+            <div class="thread-image">
+              <span>COMFORT WATCH</span>
+              <small>Haikyuu!! weekend rewatch</small>
+            </div>
+
+            <div class="thread-actions">
+              <button class="like-btn" type="button" data-thread-action="like">
+                ♡ <span>1.2K</span>
+              </button>
+
+              <button class="reply-btn" type="button" data-thread-action="reply">
+                ◌ <span>206</span>
+              </button>
+
+              <button class="repost-btn" type="button" data-thread-action="repost">
+                ↻ <span>92</span>
+              </button>
+
+              <button class="share-btn" type="button" data-thread-action="share">
+                ↗
+              </button>
+
+              <button class="save-btn" type="button" data-thread-action="save">
+                ▱
+              </button>
+            </div>
+
+            <div class="thread-replies">
+              <div class="reply-avatars">
+                <div>S</div>
+                <div>Y</div>
+                <div>H</div>
+              </div>
+
+              <button class="view-replies-btn" type="button">
+                View 206 replies
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </section>
+
+    <!-- ================================
+         RIGHT SIDEBAR
+    ================================ -->
+    <aside class="right-sidebar">
+
+      <!-- TRENDING THREADS -->
+      <section class="side-card">
+        <div class="side-card-title">
+          <h2>Trending threads</h2>
+          <button type="button" class="side-card-more-btn">•••</button>
+        </div>
+
+        <a href="#" class="trend-row" data-search-item data-search="best anime endings anime topic replies">
+          <span>Anime topic</span>
+          <strong>Best anime endings</strong>
+          <small>6.8K replies</small>
+        </a>
+
+        <a href="#" class="trend-row" data-search-item data-search="one piece theories manga topic replies">
+          <span>Manga topic</span>
+          <strong>One Piece theories</strong>
+          <small>5.1K replies</small>
+        </a>
+
+        <a href="#" class="trend-row" data-search-item data-search="summer anime 2026 seasonal anime">
+          <span>Seasonal topic</span>
+          <strong>#SummerAnime2026</strong>
+          <small>3.7K replies</small>
+        </a>
+
+        <button class="show-more-btn" type="button">Show more</button>
+      </section>
+
+      <!-- COMMUNITIES -->
+      <section class="side-card">
+        <h2>Communities</h2>
+
+        <a href="#" class="community-row">
+          <div class="community-avatar">A</div>
+          <div>
+            <strong>Anime Theories</strong>
+            <span>42K members</span>
+          </div>
+        </a>
+
+        <a href="#" class="community-row">
+          <div class="community-avatar">M</div>
+          <div>
+            <strong>Manga Readers</strong>
+            <span>31K members</span>
+          </div>
+        </a>
+
+        <a href="#" class="community-row">
+          <div class="community-avatar">S</div>
+          <div>
+            <strong>Seasonal Watchers</strong>
+            <span>18K members</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- USER SUGGESTIONS -->
+      <section class="side-card">
+        <h2>Suggested for you</h2>
+
+        <div class="suggestion-row" data-user-handle="@kaianime">
+          <div class="suggestion-avatar">K</div>
+
+          <div>
+            <strong>Kai Anime</strong>
+            <span>@kaianime</span>
+          </div>
+
+          <button class="follow-btn" type="button">Follow</button>
+        </div>
+
+        <div class="suggestion-row" data-user-handle="@namireads">
+          <div class="suggestion-avatar">N</div>
+
+          <div>
+            <strong>Nami Reads</strong>
+            <span>@namireads</span>
+          </div>
+
+          <button class="follow-btn" type="button">Follow</button>
+        </div>
+
+        <div class="suggestion-row" data-user-handle="@shonenvault">
+          <div class="suggestion-avatar">S</div>
+
+          <div>
+            <strong>Shonen Vault</strong>
+            <span>@shonenvault</span>
+          </div>
+
+          <button class="follow-btn" type="button">Follow</button>
+        </div>
+      </section>
+    </aside>
+
+  </main>
+
+  <!-- ================================
+       REPLIES MODAL
+  ================================ -->
+  <section class="replies-modal" id="repliesModal" aria-hidden="true">
+    <div class="replies-backdrop" id="repliesBackdrop"></div>
+
+    <article class="replies-box realm-glass">
+      <header class="replies-header">
+        <div>
+          <p class="eyebrow">REPLIES</p>
+          <h2>Thread discussion</h2>
+        </div>
+
+        <button class="replies-close-btn" id="repliesCloseBtn" type="button">
+          ×
+        </button>
+      </header>
+
+      <section class="replies-list" id="repliesList"></section>
+
+      <footer class="replies-input-row">
+        <input
+          type="text"
+          id="replyInput"
+          placeholder="Write a reply..."
+          autocomplete="off"
+        />
+
+        <button type="button" id="sendReplyBtn">
+          Send
+        </button>
+      </footer>
+    </article>
+  </section>
+
+  <!-- TOAST -->
+  <div class="threads-toast" id="threadsToast">Done</div>
+
+  <!-- GLOBAL THEME JS -->
+  <script src="../../components/global-theme/global-theme.js"></script>
+
+  <!-- SHARED NAVBAR JS -->
+  <script src="../../components/navigation-bar/navbar.js"></script>
+
+
+  <!-- THREADS JS -->
+  <script src="./threads.js"></script>
+</body>
+</html>

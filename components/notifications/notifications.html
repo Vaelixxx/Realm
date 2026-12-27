@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- BASIC PAGE SETUP -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Notifications | REALM</title>
+
+  <!-- FONT AWESOME -->
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- GLOBAL THEME CSS -->
+  <link rel="stylesheet" href="../global-theme/global-theme.css" />
+
+  <!-- SHARED NAVBAR CSS -->
+  <link rel="stylesheet" href="../navigation-bar/navbar.css" />
+
+  <!-- NOTIFICATIONS CSS -->
+  <link rel="stylesheet" href="./notifications.css" />
+</head>
+
+<body data-page="notifications">
+
+  <!-- SHARED NAVBAR -->
+  <div id="navbar-container"></div>
+
+  <!-- NOTIFICATIONS PAGE -->
+  <main class="notifications-shell">
+
+    <aside class="notifications-sidebar realm-glass">
+      <p class="realm-label">REALM</p>
+      <h1>Notifications</h1>
+      <p>Follow requests, message updates, and profile activity.</p>
+
+      <nav class="notification-tabs" id="notificationTabs">
+        <button class="notification-tab active-notification-tab" type="button" data-notification-tab="all">
+          <i class="fa-regular fa-bell"></i>
+          <span>All</span>
+        </button>
+
+        <button class="notification-tab" type="button" data-notification-tab="followRequests">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Follow Requests</span>
+        </button>
+
+        <button class="notification-tab" type="button" data-notification-tab="unread">
+          <i class="fa-solid fa-circle"></i>
+          <span>Unread</span>
+        </button>
+      </nav>
+    </aside>
+
+    <section class="notifications-main realm-glass">
+      <header class="notifications-header">
+        <div>
+          <p class="realm-label" id="notificationsLabel">ALL ACTIVITY</p>
+          <h2 id="notificationsTitle">Recent notifications</h2>
+        </div>
+
+        <button class="secondary-btn" type="button" id="markAllReadBtn">
+          <i class="fa-regular fa-circle-check"></i>
+          <span>Mark all read</span>
+        </button>
+      </header>
+
+      <section class="notifications-list" id="notificationsList">
+        <p class="empty-state">Loading notifications...</p>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- TOAST -->
+  <div class="notifications-toast" id="notificationsToast">Done</div>
+
+  <!-- AUTH GUARD -->
+  <script src="../auth-guard/auth-guard.js"></script>
+
+  <!-- GLOBAL THEME JS -->
+  <script src="../global-theme/global-theme.js"></script>
+
+  <!-- SHARED NAVBAR JS -->
+  <script src="../navigation-bar/navbar.js"></script>
+
+  <!-- NOTIFICATIONS JS -->
+  <script src="./notifications.js"></script>
+</body>
+</html>

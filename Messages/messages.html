@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- BASIC PAGE SETUP -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Messages | REALM</title>
+
+  <!-- FONT AWESOME -->
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- GLOBAL THEME CSS -->
+  <link rel="stylesheet" href="../components/global-theme/global-theme.css" />
+
+  <!-- SHARED NAVBAR CSS -->
+  <link rel="stylesheet" href="../components/navigation-bar/navbar.css" />
+
+  <!-- MESSAGES CSS -->
+  <link rel="stylesheet" href="./messages.css" />
+</head>
+
+<body data-page="messages">
+
+  <!-- SHARED NAVBAR -->
+  <div id="navbar-container"></div>
+
+  <!-- MESSAGES PAGE -->
+  <main class="messages-shell">
+
+    <!-- LEFT CHAT LIST -->
+    <aside class="messages-left realm-glass">
+
+      <section class="messages-left-header">
+        <div>
+          <p class="realm-label">MESSAGES</p>
+          <h1>Messages</h1>
+        </div>
+
+        <button class="icon-btn" type="button" id="createGroupBtn" title="Create group">
+          <i class="fa-solid fa-user-group"></i>
+        </button>
+      </section>
+
+      <!-- SEARCH USERS / CHATS / MESSAGE TEXT -->
+      <section class="messages-search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+          type="text"
+          id="chatSearchInput"
+          placeholder="Search users, chats, and messages..."
+          autocomplete="off"
+        />
+
+        <button type="button" id="clearChatSearchBtn" title="Clear search">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </section>
+
+      <!-- MESSAGE TABS -->
+      <section class="message-tabs" id="messageTabs">
+        <button class="message-tab active-message-tab" type="button" data-chat-tab="all">
+          <span>All</span>
+        </button>
+
+        <button class="message-tab" type="button" data-chat-tab="unread">
+          <span>Unread</span>
+        </button>
+
+        <button class="message-tab" type="button" data-chat-tab="requests">
+          <span>Requests</span>
+        </button>
+      </section>
+
+      <section class="chat-list" id="chatList"></section>
+
+    </aside>
+
+    <!-- MIDDLE CONVERSATION -->
+    <section class="messages-main realm-glass">
+
+      <!-- EMPTY STATE -->
+      <section class="empty-chat-state" id="emptyChatState">
+        <div class="empty-chat-orb">
+          <i class="fa-regular fa-paper-plane"></i>
+        </div>
+
+        <h2>Your messages</h2>
+        <p>Select a chat, search a user, or create a group.</p>
+
+        <button class="primary-btn" type="button" id="emptyNewChatBtn">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span>New Message</span>
+        </button>
+      </section>
+
+      <!-- ACTIVE CHAT -->
+      <section class="active-chat" id="activeChatPanel">
+
+        <!-- CHAT HEADER -->
+        <header class="chat-header">
+          <button class="back-chat-btn" type="button" id="backToChatsBtn">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+
+          <!-- CLICKING THIS AREA OPENS PROFILE -->
+          <button class="chat-profile-trigger" type="button" id="activeChatProfileTrigger" title="Open profile">
+            <img id="activeChatAvatar" src="../images/profile.jpg" alt="User" />
+
+            <span class="chat-user-info">
+              <strong id="activeChatName">User</strong>
+              <span id="activeChatStatus">@username</span>
+            </span>
+          </button>
+
+          <div class="chat-header-actions">
+            <button class="icon-btn" type="button" id="voiceCallBtn" title="Voice call">
+              <i class="fa-solid fa-phone"></i>
+            </button>
+
+            <button class="icon-btn" type="button" id="videoCallBtn" title="Video call">
+              <i class="fa-solid fa-video"></i>
+            </button>
+          </div>
+        </header>
+
+        <!-- PINNED MESSAGE BAR -->
+        <section class="pinned-message-bar" id="pinnedMessageBar" hidden>
+          <button class="pinned-main-btn" type="button" id="pinnedMessageButton">
+            <span class="pinned-icon">
+              <i class="fa-solid fa-thumbtack"></i>
+            </span>
+
+            <span class="pinned-preview-thumb" id="pinnedPreviewThumb" hidden></span>
+
+            <span class="pinned-copy">
+              <strong id="pinnedMessageLabel">Pinned message</strong>
+              <span id="pinnedMessageText">Message preview</span>
+            </span>
+          </button>
+
+          <div class="pinned-controls">
+            <button class="pinned-nav-btn" type="button" id="prevPinnedBtn" title="Previous pinned">
+              <i class="fa-solid fa-chevron-up"></i>
+            </button>
+
+            <span class="pinned-count" id="pinnedMessageCount">1/1</span>
+
+            <button class="pinned-nav-btn" type="button" id="nextPinnedBtn" title="Next pinned">
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- MESSAGES AREA -->
+        <section class="messages-area" id="messagesArea"></section>
+
+        <!-- MEDIA PICKER -->
+        <section class="media-picker-panel" id="mediaPickerPanel" aria-hidden="true">
+          <div class="media-picker-tabs">
+            <button type="button" class="media-picker-tab active-media-tab" data-media-tab="emoji">
+              Emojis
+            </button>
+
+            <button type="button" class="media-picker-tab" data-media-tab="gif">
+              GIFs
+            </button>
+          </div>
+
+          <div class="media-picker-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="mediaPickerSearchInput"
+              placeholder="Search emojis or GIFs..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="media-picker-grid" id="mediaPickerGrid"></div>
+        </section>
+
+        <!-- REPLY PREVIEW -->
+        <section class="reply-preview-bar" id="replyPreviewBar" hidden>
+          <div>
+            <strong id="replyPreviewTitle">Replying</strong>
+            <p id="replyPreviewText">Message preview</p>
+          </div>
+
+          <button class="reply-preview-close" type="button" id="cancelReplyBtn" title="Cancel reply">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </section>
+
+        <!-- GROUP READ RECEIPTS -->
+        <section class="group-seen-line" id="groupSeenLine" hidden>
+          sent
+        </section>
+
+        <!-- MESSAGE INPUT -->
+        <footer class="message-input-wrap">
+
+          <!-- NORMAL TYPING BAR -->
+          <section class="message-input-bar" id="messageInputBar">
+            <button class="input-icon-btn" type="button" id="emojiToggleBtn" title="Emoji">
+              <i class="fa-regular fa-face-smile"></i>
+            </button>
+
+            <button class="input-icon-btn" type="button" id="gifToggleBtn" title="GIF">
+              <i class="fa-solid fa-film"></i>
+            </button>
+
+            <textarea
+              id="messageInput"
+              placeholder="Message..."
+              rows="1"
+            ></textarea>
+
+            <button class="input-icon-btn" type="button" id="voiceRecordBtn" title="Record voice">
+              <i class="fa-solid fa-microphone"></i>
+            </button>
+
+            <label class="input-icon-btn" id="mediaUploadBtn" for="mediaUploadInput" title="Send image or video">
+              <i class="fa-regular fa-images"></i>
+              <input
+                type="file"
+                id="mediaUploadInput"
+                accept="image/*,video/*"
+                hidden
+              />
+            </label>
+
+            <button class="send-btn" type="button" id="sendMessageBtn" title="Send message">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </section>
+
+          <!-- VOICE RECORDING BAR -->
+          <section class="voice-recording-bar" id="voiceRecordingBar" hidden>
+            <button class="voice-record-cancel" type="button" id="cancelVoiceRecordBtn" title="Cancel recording">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="voice-record-wave-wrap">
+              <div class="voice-record-live-dot"></div>
+              <canvas id="voiceRecordCanvas" class="voice-record-canvas"></canvas>
+              <div class="voice-record-progress" id="voiceRecordProgress"></div>
+            </div>
+
+            <span class="voice-record-timer" id="voiceRecordTimer">0:00</span>
+
+            <button class="voice-record-send" type="button" id="sendVoiceRecordBtn" title="Send voice message">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </section>
+
+        </footer>
+
+      </section>
+    </section>
+
+    <!-- RIGHT INFO PANEL -->
+    <aside class="messages-right realm-glass" id="messagesRightPanel">
+
+      <!-- USER / GROUP PROFILE INFO -->
+      <section class="info-profile" id="infoProfileSection">
+        <img id="infoAvatar" src="../images/profile.jpg" alt="Profile" />
+
+        <h2 id="infoName">User</h2>
+        <p id="infoHandle">@username</p>
+
+        <button class="primary-btn" type="button" id="viewProfileBtn">
+          <i class="fa-regular fa-user"></i>
+          <span>View Profile</span>
+        </button>
+      </section>
+
+      <!-- NORMAL CHAT CONTROLS -->
+      <section class="info-section" id="chatControlsSection">
+        <h3>Chat Controls</h3>
+
+        <button class="info-action-btn" type="button" id="muteChatBtn">
+          <i class="fa-regular fa-bell-slash"></i>
+          <span>Mute messages</span>
+        </button>
+
+        <button class="info-action-btn" type="button" id="restrictUserBtn">
+          <i class="fa-solid fa-user-lock"></i>
+          <span>Restrict user</span>
+        </button>
+
+        <button class="info-action-btn danger-action" type="button" id="blockUserBtn">
+          <i class="fa-solid fa-ban"></i>
+          <span>Block user</span>
+        </button>
+
+        <button class="info-action-btn danger-action" type="button" id="deleteChatBtn">
+          <i class="fa-solid fa-trash"></i>
+          <span>Delete chat</span>
+        </button>
+      </section>
+
+      <!-- GROUP CONTROLS -->
+      <section class="info-section group-controls-section" id="groupControlsSection" hidden>
+        <h3>Group Controls</h3>
+
+        <button class="info-action-btn" type="button" id="changeGroupSettingsBtn" hidden>
+          <i class="fa-solid fa-gear"></i>
+          <span>Change group settings</span>
+        </button>
+
+        <button class="info-action-btn" type="button" id="addPeopleBtn">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Add people</span>
+        </button>
+
+        <button class="info-action-btn" type="button" id="copyGroupInviteBtn" hidden>
+          <i class="fa-solid fa-link"></i>
+          <span>Copy invite link</span>
+        </button>
+
+        <button class="info-action-btn danger-action" type="button" id="leaveGroupBtn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Leave group</span>
+        </button>
+      </section>
+
+      <!-- GROUP MEMBERS -->
+      <section class="info-section group-members-section" id="groupMembersSection" hidden>
+        <div class="group-members-header">
+          <h3>Members</h3>
+        </div>
+
+        <div class="group-members-list" id="groupMembersList"></div>
+      </section>
+
+      <!-- SHARED SECTION -->
+      <section class="info-section">
+        <div class="shared-section-header">
+          <h3>Shared</h3>
+        </div>
+
+        <div class="shared-tabs">
+          <button class="shared-tab active-shared-tab" type="button" data-shared-tab="media">
+            Media
+          </button>
+
+          <button class="shared-tab" type="button" data-shared-tab="posts">
+            Posts
+          </button>
+
+          <button class="shared-tab" type="button" data-shared-tab="links">
+            Links
+          </button>
+        </div>
+
+        <div class="shared-content" id="sharedContent"></div>
+      </section>
+
+    </aside>
+
+  </main>
+
+  <!-- NEW CHAT MODAL -->
+  <section class="message-modal" id="newChatModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="new-chat"></div>
+
+    <article class="new-chat-box realm-glass">
+      <button class="modal-close-btn" type="button" data-close-modal="new-chat">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <p class="realm-label">NEW MESSAGE</p>
+      <h2>Start a chat</h2>
+
+      <div class="new-chat-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+          type="text"
+          id="newChatSearchInput"
+          placeholder="Search users..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="new-chat-user-list" id="newChatUserList"></div>
+    </article>
+  </section>
+
+  <!-- CREATE GROUP MODAL -->
+  <section class="message-modal" id="groupModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="group"></div>
+
+    <article class="new-chat-box realm-glass">
+      <button class="modal-close-btn" type="button" data-close-modal="group">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <p class="realm-label">CREATE GROUP</p>
+      <h2>New group</h2>
+
+      <section class="group-setup-box">
+        <label class="group-photo-picker" for="groupPhotoInput" title="Choose group photo">
+          <img id="groupPhotoPreview" src="../images/profile.jpg" alt="Group photo preview" />
+          <span>
+            <i class="fa-solid fa-camera"></i>
+          </span>
+          <input
+            type="file"
+            id="groupPhotoInput"
+            accept="image/*"
+            hidden
+          />
+        </label>
+
+        <div class="group-name-box">
+          <input
+            type="text"
+            id="groupNameInput"
+            placeholder="Group name"
+            autocomplete="off"
+          />
+        </div>
+      </section>
+
+      <div class="new-chat-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+          type="text"
+          id="groupUserSearchInput"
+          placeholder="Search users to add..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="selected-group-users" id="selectedGroupUsers"></div>
+
+      <div class="new-chat-user-list" id="groupUserList"></div>
+
+      <button class="primary-btn create-group-submit" type="button" id="createGroupSubmitBtn">
+        <i class="fa-solid fa-user-group"></i>
+        <span>Create Group</span>
+      </button>
+    </article>
+  </section>
+
+  <!-- CHANGE GROUP SETTINGS MODAL -->
+  <section class="message-modal" id="groupSettingsModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="group-settings"></div>
+
+    <article class="new-chat-box realm-glass">
+      <button class="modal-close-btn" type="button" data-close-modal="group-settings">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <p class="realm-label">GROUP SETTINGS</p>
+      <h2>Change group settings</h2>
+
+      <section class="group-setup-box">
+        <label class="group-photo-picker" for="editGroupPhotoInput" title="Change group photo">
+          <img id="editGroupPhotoPreview" src="../images/profile.jpg" alt="Group photo preview" />
+          <span>
+            <i class="fa-solid fa-camera"></i>
+          </span>
+          <input
+            type="file"
+            id="editGroupPhotoInput"
+            accept="image/*"
+            hidden
+          />
+        </label>
+
+        <div class="group-name-box">
+          <input
+            type="text"
+            id="editGroupNameInput"
+            placeholder="Group name"
+            autocomplete="off"
+          />
+        </div>
+      </section>
+
+      <section class="group-setting-list">
+        <label class="group-setting-row">
+          <span>
+            <strong>Allow members to add people</strong>
+            <small>Members can add other users without admin approval.</small>
+          </span>
+
+          <input type="checkbox" id="allowMembersAddPeopleInput" />
+        </label>
+
+        <label class="group-setting-row">
+          <span>
+            <strong>Allow members to share invite link</strong>
+            <small>Members can copy and send the group invite link.</small>
+          </span>
+
+          <input type="checkbox" id="allowMembersInviteLinkInput" />
+        </label>
+
+        <label class="group-setting-row">
+          <span>
+            <strong>Only admins can edit group info</strong>
+            <small>Only admins can change the group name and profile picture.</small>
+          </span>
+
+          <input type="checkbox" id="onlyAdminsEditGroupInput" checked />
+        </label>
+      </section>
+
+      <section class="group-invite-box">
+        <div>
+          <strong>Group invite link</strong>
+          <p id="groupInviteLinkText">Invite link will appear here.</p>
+        </div>
+
+        <button class="small-pill-btn" type="button" id="generateInviteLinkBtn">
+          Generate
+        </button>
+
+        <button class="small-pill-btn" type="button" id="copyInviteLinkBtn">
+          Copy
+        </button>
+      </section>
+
+      <button class="primary-btn create-group-submit" type="button" id="saveGroupSettingsBtn">
+        <i class="fa-solid fa-floppy-disk"></i>
+        <span>Save changes</span>
+      </button>
+    </article>
+  </section>
+
+  <!-- ADD PEOPLE MODAL -->
+  <section class="message-modal" id="addPeopleModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="add-people"></div>
+
+    <article class="new-chat-box realm-glass">
+      <button class="modal-close-btn" type="button" data-close-modal="add-people">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <p class="realm-label">ADD PEOPLE</p>
+      <h2>Add people to group</h2>
+
+      <div class="new-chat-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+        <input
+          type="text"
+          id="addPeopleSearchInput"
+          placeholder="Search users..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="selected-group-users" id="selectedAddPeopleUsers"></div>
+
+      <div class="new-chat-user-list" id="addPeopleUserList"></div>
+
+      <button class="primary-btn create-group-submit" type="button" id="addPeopleSubmitBtn">
+        <i class="fa-solid fa-user-plus"></i>
+        <span>Add selected people</span>
+      </button>
+    </article>
+  </section>
+
+  <!-- CALL MODAL -->
+  <section class="call-modal" id="callModal">
+    <div class="modal-backdrop" id="callBackdrop"></div>
+
+    <article class="call-box realm-glass">
+      <p class="realm-label" id="callModeLabel">CALL</p>
+      <h2 id="callUserName">User</h2>
+      <span id="callUserHandle">@username</span>
+
+      <div class="call-preview-wrap" id="callPreviewWrap">
+        <video id="callVideoPreview" autoplay muted playsinline></video>
+
+        <div class="voice-call-orb" id="voiceCallOrb">
+          <i class="fa-solid fa-phone"></i>
+        </div>
+      </div>
+
+      <p class="call-note" id="callNote">
+        Connecting call...
+      </p>
+
+      <section class="call-device-panel" id="callDevicePanel" hidden>
+        <label>
+          <span>Microphone</span>
+          <select id="audioInputSelect"></select>
+        </label>
+
+        <label>
+          <span>Camera</span>
+          <select id="videoInputSelect"></select>
+        </label>
+
+        <label>
+          <span>Speaker</span>
+          <select id="audioOutputSelect"></select>
+        </label>
+      </section>
+
+      <div class="call-actions">
+        <button class="icon-btn" type="button" id="muteCallBtn" title="Mute / unmute">
+          <i class="fa-solid fa-microphone"></i>
+        </button>
+
+        <button class="icon-btn" type="button" id="toggleCameraBtn" title="Camera on / off">
+          <i class="fa-solid fa-video"></i>
+        </button>
+
+        <button class="icon-btn" type="button" id="screenShareBtn" title="Share screen">
+          <i class="fa-solid fa-display"></i>
+        </button>
+
+        <button class="icon-btn" type="button" id="deviceMenuBtn" title="Call devices">
+          <i class="fa-solid fa-sliders"></i>
+        </button>
+
+        <button class="icon-btn danger-circle" type="button" id="endCallBtn" title="End call">
+          <i class="fa-solid fa-phone-slash"></i>
+        </button>
+      </div>
+    </article>
+  </section>
+
+  <!-- SHARED BROWSER MODAL -->
+  <section class="message-modal shared-browser-modal" id="sharedBrowserModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="shared-browser"></div>
+
+    <article class="shared-browser-box realm-glass">
+      <button class="modal-close-btn" type="button" data-close-modal="shared-browser">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <p class="realm-label">SHARED</p>
+      <h2>Shared content</h2>
+
+      <div class="shared-browser-tabs">
+        <button class="shared-browser-tab active-shared-browser-tab" type="button" data-shared-browser-tab="media">
+          Media
+        </button>
+
+        <button class="shared-browser-tab" type="button" data-shared-browser-tab="posts">
+          Posts
+        </button>
+
+        <button class="shared-browser-tab" type="button" data-shared-browser-tab="links">
+          Links
+        </button>
+      </div>
+
+      <div class="shared-browser-content" id="sharedBrowserContent"></div>
+    </article>
+  </section>
+
+  <!-- FORWARD MESSAGE MODAL -->
+  <section class="message-modal" id="forwardMessageModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="forward-message"></div>
+
+    <article class="new-chat-box realm-glass">
+      <button class="modal-close-btn" type="button" data-close-modal="forward-message">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <p class="realm-label">FORWARD</p>
+      <h2>Forward message</h2>
+
+      <div class="new-chat-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+          type="text"
+          id="forwardSearchInput"
+          placeholder="Search chats..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="new-chat-user-list" id="forwardChatList"></div>
+    </article>
+  </section>
+
+  <!-- PINNED MESSAGE OPTIONS MODAL -->
+  <section class="message-modal" id="pinnedOptionsModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="pinned-options"></div>
+
+    <article class="small-action-modal realm-glass">
+      <button class="modal-close-btn" type="button" data-close-modal="pinned-options">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <p class="realm-label">PINNED MESSAGE</p>
+      <h2 id="pinnedOptionsTitle">Pinned message</h2>
+      <p id="pinnedOptionsText">Choose what you want to do.</p>
+
+      <div class="modal-action-row">
+        <button class="info-action-btn" type="button" id="goToPinnedMessageBtn">
+          <i class="fa-solid fa-arrow-down"></i>
+          <span>Go to message</span>
+        </button>
+
+        <button class="info-action-btn danger-action" type="button" id="unpinSelectedMessageBtn">
+          <i class="fa-solid fa-thumbtack-slash"></i>
+          <span>Unpin message</span>
+        </button>
+      </div>
+    </article>
+  </section>
+
+  <!-- DELETE MESSAGE MODAL -->
+  <section class="message-modal" id="deleteMessageModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="delete-message"></div>
+
+    <article class="small-action-modal realm-glass">
+      <button class="modal-close-btn" type="button" data-close-modal="delete-message">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <p class="realm-label">DELETE MESSAGE</p>
+      <h2>Delete this message?</h2>
+      <p id="deleteMessageInfo">Choose how you want to delete this message.</p>
+
+      <div class="modal-action-row">
+        <button class="info-action-btn" type="button" id="deleteMessageForMeBtn">
+          <i class="fa-regular fa-eye-slash"></i>
+          <span>Delete for me</span>
+        </button>
+
+        <button class="info-action-btn danger-action" type="button" id="deleteMessageForEveryoneBtn">
+          <i class="fa-solid fa-trash"></i>
+          <span>Delete for everyone</span>
+        </button>
+      </div>
+    </article>
+  </section>
+
+  <!-- CUSTOM CONFIRM MODAL -->
+  <section class="message-modal" id="realmConfirmModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="realm-confirm"></div>
+
+    <article class="small-action-modal realm-glass">
+      <button class="modal-close-btn" type="button" data-close-modal="realm-confirm">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <p class="realm-label" id="realmConfirmLabel">CONFIRM</p>
+      <h2 id="realmConfirmTitle">Are you sure?</h2>
+      <p id="realmConfirmText">Please confirm this action.</p>
+
+      <div class="modal-action-row">
+        <button class="info-action-btn" type="button" id="realmConfirmCancelBtn">
+          <i class="fa-solid fa-xmark"></i>
+          <span>Cancel</span>
+        </button>
+
+        <button class="info-action-btn danger-action" type="button" id="realmConfirmAcceptBtn">
+          <i class="fa-solid fa-check"></i>
+          <span>Confirm</span>
+        </button>
+      </div>
+    </article>
+  </section>
+
+  <!-- MEDIA LIGHTBOX MODAL -->
+  <section class="message-modal media-lightbox-modal" id="mediaLightboxModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="media-lightbox"></div>
+
+    <article class="media-lightbox-box realm-glass">
+      <button class="modal-close-btn" type="button" data-close-modal="media-lightbox">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="media-lightbox-content" id="mediaLightboxContent"></div>
+
+      <a class="primary-btn media-lightbox-download" id="mediaLightboxDownload" href="#" download>
+        <i class="fa-solid fa-download"></i>
+        <span>Download</span>
+      </a>
+    </article>
+  </section>
+
+
+
+<!-- REALM IMAGE EDITOR MODAL -->
+<section class="message-modal realm-image-editor-modal" id="realmImageEditorModal" aria-hidden="true">
+  <div class="modal-backdrop" id="realmImageEditorBackdrop"></div>
+
+  <article class="realm-image-editor-box realm-glass">
+    <header class="realm-image-editor-header">
+      <div>
+        <p class="realm-label" id="realmImageEditorLabel">IMAGE EDITOR</p>
+        <h2 id="realmImageEditorTitle">Edit image</h2>
+      </div>
+
+      <button class="modal-close-btn" type="button" id="realmImageEditorCloseBtn" title="Close editor">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </header>
+
+    <section class="realm-image-editor-body">
+      <aside class="realm-image-editor-tools">
+
+        <div class="realm-editor-tool-group">
+          <span class="realm-editor-tool-label">Crop</span>
+
+          <div class="realm-editor-segmented">
+            <button type="button" class="active-editor-tool" data-new-editor-crop="original">Original</button>
+            <button type="button" data-new-editor-crop="square">Square</button>
+            <button type="button" data-new-editor-crop="wide">Wide</button>
+            <button type="button" data-new-editor-crop="portrait">Portrait</button>
+          </div>
+        </div>
+
+        <div class="realm-editor-tool-group">
+          <span class="realm-editor-tool-label">Zoom</span>
+          <input type="range" id="realmNewEditorZoomInput" min="1" max="3" step="0.01" value="1" />
+        </div>
+
+        <div class="realm-editor-tool-group">
+          <span class="realm-editor-tool-label">Rotate</span>
+
+          <div class="realm-editor-segmented">
+            <button type="button" id="realmRotateLeftBtn">
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
+
+            <button type="button" id="realmRotateRightBtn">
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="realm-editor-tool-group">
+          <span class="realm-editor-tool-label">Mode</span>
+
+          <div class="realm-editor-segmented">
+            <button type="button" class="active-editor-tool" id="realmMoveImageBtn">
+              Move image
+            </button>
+
+            <button type="button" id="realmMoveTextBtn">
+              Move text
+            </button>
+          </div>
+        </div>
+
+        <div class="realm-editor-tool-group">
+          <span class="realm-editor-tool-label">Text</span>
+
+          <input
+            class="realm-editor-text-input"
+            type="text"
+            id="realmImageTextInput"
+            placeholder="Add text"
+            maxlength="60"
+            autocomplete="off"
+          />
+
+          <div class="realm-editor-mini-grid">
+            <label>
+              Color
+              <input type="color" id="realmImageTextColorInput" value="#ffffff" />
+            </label>
+
+            <label>
+              Style
+              <select id="realmImageTextStyleInput">
+                <option value="bold">Bold</option>
+                <option value="normal">Normal</option>
+                <option value="italic">Italic</option>
+                <option value="heavy">Heavy</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="realm-editor-full-label">
+            Boundary
+            <select id="realmImageTextBoundaryInput">
+              <option value="outline">Outline</option>
+              <option value="shadow">Shadow</option>
+              <option value="background">Background</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+
+          <button type="button" class="info-action-btn" id="realmAddImageTextBtn">
+            <i class="fa-solid fa-font"></i>
+            <span>Add text</span>
+          </button>
+        </div>
+
+        <div class="realm-editor-tool-group realm-editor-actions-stack">
+          <button type="button" class="info-action-btn" id="realmImageEditorResetBtn">
+            <i class="fa-solid fa-arrow-rotate-left"></i>
+            <span>Reset image</span>
+          </button>
+
+          <button type="button" class="info-action-btn" id="realmImageEditorRemoveTextBtn">
+            <i class="fa-solid fa-delete-left"></i>
+            <span>Remove text</span>
+          </button>
+        </div>
+      </aside>
+
+      <section class="realm-image-editor-stage-wrap">
+        <div class="realm-image-editor-hint" id="realmImageEditorHint">
+          Drag image to reposition. Add text, then drag text to place it.
+        </div>
+
+        <div class="realm-image-editor-stage" id="realmImageEditorStage">
+          <canvas id="realmImageEditorCanvas"></canvas>
+        </div>
+      </section>
+    </section>
+
+    <footer class="realm-image-editor-footer">
+      <button type="button" class="info-action-btn" id="realmImageEditorCancelBtn">
+        <i class="fa-solid fa-xmark"></i>
+        <span>Cancel</span>
+      </button>
+
+      <button type="button" class="primary-btn" id="realmImageEditorApplyBtn">
+        <i class="fa-solid fa-check"></i>
+        <span>Apply</span>
+      </button>
+    </footer>
+  </article>
+</section>
+
+  <!-- TOAST -->
+  <div class="messages-toast" id="messagesToast">Done</div>
+
+  <!-- AUTH GUARD -->
+  <script src="../components/auth-guard/auth-guard.js"></script>
+
+  <!-- GLOBAL THEME JS -->
+  <script src="../components/global-theme/global-theme.js"></script>
+
+  <!-- SHARED NAVBAR JS -->
+  <script src="../components/navigation-bar/navbar.js"></script>
+
+  <!-- SOCKET.IO CLIENT FROM BACKEND -->
+  <script src="http://localhost:5000/socket.io/socket.io.js"></script>
+
+  <!-- FULL EMOJI PICKER LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.js"></script>
+
+  <!-- MESSAGES JS -->
+  <script src="./messages.js"></script>
+</body>
+</html>

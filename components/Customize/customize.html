@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- BASIC PAGE SETUP -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Customize | REALM</title>
+
+  <!-- FONT AWESOME -->
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- GLOBAL THEME CSS -->
+  <link rel="stylesheet" href="../global-theme/global-theme.css" />
+
+  <!-- SHARED NAVBAR CSS -->
+  <link rel="stylesheet" href="../navigation-bar/navbar.css" />
+
+  <!-- CUSTOMIZE CSS -->
+  <link rel="stylesheet" href="./customize.css" />
+</head>
+
+<body data-page="customize">
+
+  <!-- SHARED NAVBAR -->
+  <div id="navbar-container"></div>
+
+  <!-- MAIN CUSTOMIZE PAGE -->
+  <main class="customize-page">
+
+    <!-- HERO -->
+    <section
+      class="customize-hero realm-glass"
+      data-feature
+      data-search="customize theme background color presets effects glow blur layout font card reset tabs radius"
+    >
+      <div class="hero-text">
+        <p class="realm-label" data-i18n="customize.hero.label">CUSTOMIZE</p>
+
+        <h1 data-i18n="customize.hero.title">Make REALM yours</h1>
+
+        <p data-i18n="customize.hero.desc">
+          Change your background, accent color, tab color, card color, gradient,
+          glow, blur, layout, and save your full setup as presets.
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-btn" type="button" data-jump="theme-presets-section">
+            <i class="fa-solid fa-bookmark"></i>
+            <span>Add Preset</span>
+          </button>
+
+          <button class="secondary-btn" type="button" data-jump="background-section">
+            <i class="fa-solid fa-image"></i>
+            <span>Background</span>
+          </button>
+
+          <button class="secondary-btn" type="button" data-jump="colors-section">
+            <i class="fa-solid fa-palette"></i>
+            <span>Colors</span>
+          </button>
+
+          <button class="danger-btn" type="button" id="resetAllBtn">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>Reset All</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-preview" aria-hidden="true">
+        <div class="preview-orb"></div>
+        <div class="floating-card card-one"></div>
+        <div class="floating-card card-two"></div>
+        <div class="floating-card card-three"></div>
+      </div>
+    </section>
+
+    <!-- ADD PRESET CARD DIRECTLY UNDER HERO -->
+    <section
+      class="custom-card realm-glass wide-card add-preset-card"
+      id="theme-presets-section"
+      data-feature
+      data-search="add preset save theme preset full settings named presets apply remove slots"
+    >
+      <div class="card-title-row">
+        <div>
+          <p class="realm-label">ADD PRESET</p>
+          <h2>Save Your Current Theme</h2>
+        </div>
+
+        <span class="status-pill">Max 4</span>
+      </div>
+
+      <p class="card-desc">
+        Save your current colors, background, card style, gradient, glow, blur,
+        radius, layout, density, and effects as one preset.
+      </p>
+
+      <div class="preset-save-row">
+        <input
+          type="text"
+          id="themePresetNameInput"
+          placeholder="Preset name, e.g. Purple Night"
+          maxlength="28"
+        />
+
+        <button class="primary-btn" type="button" id="saveThemePresetBtn">
+          <i class="fa-solid fa-bookmark"></i>
+          <span>Save Current Settings</span>
+        </button>
+      </div>
+
+      <div class="theme-preset-grid" id="themePresetGrid"></div>
+    </section>
+
+    <!-- SEARCH NO RESULTS -->
+    <p class="no-results" id="noResultsText">
+      No customize option found.
+    </p>
+
+    <!-- CUSTOMIZE GRID -->
+    <section class="customize-grid" id="customizeGrid">
+
+      <!-- BACKGROUND -->
+      <article
+        class="custom-card realm-glass wide-card"
+        id="background-section"
+        data-feature
+        data-search="background image wallpaper upload custom preset gradient color colour saved remove"
+      >
+        <div class="card-title-row">
+          <div>
+            <p class="realm-label">BACKGROUND</p>
+            <h2>Background Image & Color</h2>
+          </div>
+
+          <span class="status-pill">Site-wide</span>
+        </div>
+
+        <p class="card-desc">
+          Upload your own background, choose a gradient, or use a custom background color.
+          Saved backgrounds will appear below.
+        </p>
+
+        <div class="background-preview" id="backgroundPreview">
+          <span>Background Preview</span>
+        </div>
+
+        <div class="button-row">
+          <label class="primary-btn upload-label" for="backgroundUpload">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>Upload Background</span>
+            <input type="file" id="backgroundUpload" accept="image/*" hidden />
+          </label>
+
+          <button class="secondary-btn" type="button" id="saveCurrentBackgroundBtn">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Save Current Background</span>
+          </button>
+
+          <button class="danger-btn" type="button" id="removeBackgroundBtn">
+            <i class="fa-solid fa-trash"></i>
+            <span>Remove Current</span>
+          </button>
+        </div>
+
+        <div class="background-color-box">
+          <div class="color-picker-box">
+            <input type="color" id="backgroundColorPicker" value="#050508" />
+
+            <div>
+              <strong id="backgroundColorValue">#050508</strong>
+              <span>Custom Background Color</span>
+            </div>
+          </div>
+
+          <button class="primary-btn full-btn" type="button" id="applyBackgroundColorBtn">
+            Apply Background Color
+          </button>
+        </div>
+
+        <div class="preset-backgrounds">
+          <button class="preset-bg default-bg" type="button" data-bg="default" title="Default"></button>
+          <button class="preset-bg bg-purple" type="button" data-bg="purple-gradient" title="Purple"></button>
+          <button class="preset-bg bg-blue" type="button" data-bg="blue-gradient" title="Blue"></button>
+          <button class="preset-bg bg-red" type="button" data-bg="red-gradient" title="Red"></button>
+          <button class="preset-bg bg-green" type="button" data-bg="green-gradient" title="Green"></button>
+          <button class="preset-bg bg-gold" type="button" data-bg="gold-gradient" title="Gold"></button>
+          <button class="preset-bg bg-cyber" type="button" data-bg="cyber-gradient" title="Cyber"></button>
+          <button class="preset-bg bg-void" type="button" data-bg="void-gradient" title="Void"></button>
+        </div>
+
+        <div class="saved-section" id="savedBackgroundArea">
+          <div class="saved-section-top">
+            <div>
+              <h3>Saved Backgrounds</h3>
+              <p>Saved images, gradients, and colors.</p>
+            </div>
+
+            <button class="danger-text-btn" type="button" id="clearSavedBackgroundsBtn">
+              Clear Saved
+            </button>
+          </div>
+
+          <div class="saved-background-grid" id="savedBackgroundGrid"></div>
+        </div>
+      </article>
+
+      <!-- COLORS -->
+      <article
+        class="custom-card realm-glass wide-card compact-color-card"
+        id="colors-section"
+        data-feature
+        data-search="color picker accent preset colours tabs tab active custom saved remove applied"
+      >
+        <div class="card-title-row">
+          <div>
+            <p class="realm-label">COLORS</p>
+            <h2>Accent & Tabs Color</h2>
+          </div>
+
+          <span class="status-pill">Applied state</span>
+        </div>
+
+        <p class="card-desc">
+          Choose preset colors or create your own. Applied colors show a check mark.
+        </p>
+
+        <div class="combined-color-layout compact-colors">
+          <div class="color-panel">
+            <div class="mini-title-row">
+              <h3>Custom Accent</h3>
+              <span id="accentAppliedLabel" class="applied-label">Applied</span>
+            </div>
+
+            <div class="color-picker-box compact-picker">
+              <input type="color" id="customColorPicker" value="#9b5cff" />
+
+              <div>
+                <strong id="customColorValue">#9B5CFF</strong>
+                <span>Accent Color</span>
+              </div>
+            </div>
+
+            <button class="primary-btn full-btn" type="button" id="applyCustomColorBtn">
+              Apply Accent
+            </button>
+          </div>
+
+          <div class="color-panel">
+            <div class="mini-title-row">
+              <h3>Custom Tabs</h3>
+              <span id="tabAppliedLabel" class="applied-label">Applied</span>
+            </div>
+
+            <div class="color-picker-box compact-picker tabs-picker-box">
+              <input type="color" id="customTabColorPicker" value="#9b5cff" />
+
+              <div>
+                <strong id="customTabColorValue">#9B5CFF</strong>
+                <span>Tabs Color</span>
+              </div>
+            </div>
+
+            <button class="primary-btn full-btn" type="button" id="applyCustomTabColorBtn">
+              Apply Tabs
+            </button>
+          </div>
+        </div>
+
+        <div class="colors-upper-grid">
+          <div>
+            <h3 class="section-subtitle">Preset Accent Colors</h3>
+            <div class="accent-grid small-color-grid" id="presetAccentGrid" data-setting="accent"></div>
+          </div>
+
+          <div>
+            <h3 class="section-subtitle">Tabs Color</h3>
+
+            <div class="option-list tab-mode-list" data-setting="tabColor">
+              <button class="option-btn small-option-btn" type="button" data-value="accent">
+                <i class="fa-solid fa-droplet"></i>
+                <span>Use Accent Color</span>
+              </button>
+            </div>
+
+            <div class="accent-grid small-color-grid tabs-color-grid" id="tabColorGrid" data-setting="tabColor"></div>
+          </div>
+        </div>
+
+        <div class="saved-section" id="savedColorArea">
+          <div class="saved-section-top">
+            <div>
+              <h3>Saved Custom Colors</h3>
+              <p>Your custom accent colors.</p>
+            </div>
+
+            <button class="danger-text-btn" type="button" id="clearSavedColorsBtn">
+              Clear Saved
+            </button>
+          </div>
+
+          <div class="accent-grid small-color-grid saved-grid" id="customAccentGrid" data-setting="accent"></div>
+        </div>
+      </article>
+
+      <!-- THEME MODE -->
+      <article
+        class="custom-card realm-glass"
+        data-feature
+        data-search="theme mode dark midnight void black page appearance fixed working"
+      >
+        <div class="card-title-row">
+          <div>
+            <p class="realm-label">THEME</p>
+            <h2>Theme Mode</h2>
+          </div>
+        </div>
+
+        <p class="card-desc">
+          These now change the page clearly instead of looking almost the same.
+        </p>
+
+        <div class="option-list" data-setting="pageTheme">
+          <button class="option-btn" type="button" data-value="dark">
+            <i class="fa-solid fa-moon"></i>
+            <span>Dark Glass</span>
+          </button>
+
+          <button class="option-btn" type="button" data-value="midnight">
+            <i class="fa-solid fa-star"></i>
+            <span>Midnight Blue</span>
+          </button>
+
+          <button class="option-btn" type="button" data-value="void">
+            <i class="fa-solid fa-circle"></i>
+            <span>Void Black</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- GLOW -->
+      <article
+        class="custom-card realm-glass"
+        data-feature
+        data-search="glow effect neon soft normal shadow light different"
+      >
+        <div class="card-title-row">
+          <div>
+            <p class="realm-label">EFFECTS</p>
+            <h2>Glow Strength</h2>
+          </div>
+        </div>
+
+        <p class="card-desc">
+          Soft, Normal, and Neon now have clear visible differences.
+        </p>
+
+        <div class="option-list" data-setting="glow">
+          <button class="option-btn" type="button" data-value="soft">
+            <i class="fa-regular fa-lightbulb"></i>
+            <span>Soft</span>
+          </button>
+
+          <button class="option-btn" type="button" data-value="normal">
+            <i class="fa-solid fa-lightbulb"></i>
+            <span>Normal</span>
+          </button>
+
+          <button class="option-btn" type="button" data-value="neon">
+            <i class="fa-solid fa-bolt"></i>
+            <span>Neon</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- GLASS BLUR -->
+      <article
+        class="custom-card realm-glass"
+        data-feature
+        data-search="glass blur transparency panel frosted clear"
+      >
+        <div class="card-title-row">
+          <div>
+            <p class="realm-label">GLASS</p>
+            <h2>Glass Blur</h2>
+          </div>
+        </div>
+
+        <div class="option-list" data-setting="blur">
+          <button class="option-btn" type="button" data-value="low">
+            <span>Low Blur</span>
+          </button>
+
+          <button class="option-btn" type="button" data-value="medium">
+            <span>Medium Blur</span>
+          </button>
+
+          <button class="option-btn" type="button" data-value="high">
+            <span>High Blur</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- CARD STYLE / CARD COLORS / CARD EFFECTS -->
+      <article
+        class="custom-card realm-glass wide-card"
+        id="card-style-section"
+        data-feature
+        data-search="card style glass solid compact panels color colour custom gradient effect glow neon border shadow frosted"
+      >
+        <div class="card-title-row">
+          <div>
+            <p class="realm-label">CARDS</p>
+            <h2>Card Color & Effects</h2>
+          </div>
+
+          <span class="status-pill">New</span>
+        </div>
+
+        <p class="card-desc">
+          Change card style, card color, custom card color, gradients, glow,
+          neon borders, and shadow effects.
+        </p>
+
+        <div class="cards-customize-layout">
+          <section>
+            <h3 class="section-subtitle">Card Style</h3>
+
+            <div class="option-list" data-setting="cardStyle">
+              <button class="option-btn" type="button" data-value="glass">
+                <i class="fa-regular fa-square"></i>
+                <span>Glass Cards</span>
+              </button>
+
+              <button class="option-btn" type="button" data-value="solid">
+                <i class="fa-solid fa-square"></i>
+                <span>Solid Cards</span>
+              </button>
+
+              <button class="option-btn" type="button" data-value="compact">
+                <i class="fa-solid fa-compress"></i>
+                <span>Compact Cards</span>
+              </button>
+            </div>
+          </section>
+
+          <section>
+            <h3 class="section-subtitle">Card Color Presets</h3>
+            <div class="card-swatch-grid" id="cardColorGrid"></div>
+          </section>
+
+          <section>
+            <h3 class="section-subtitle">Custom Card Color</h3>
+
+            <div class="color-picker-box compact-picker">
+              <input type="color" id="customCardColorPicker" value="#121827" />
+
+              <div>
+                <strong id="customCardColorValue">#121827</strong>
+                <span>Card Background</span>
+              </div>
+            </div>
+
+            <button class="primary-btn full-btn" type="button" id="applyCustomCardColorBtn">
+              Apply Card Color
+            </button>
+          </section>
+
+          <section>
+            <h3 class="section-subtitle">Card Effects</h3>
+
+            <div class="card-effect-grid" data-setting="cardEffect">
+              <button class="effect-btn" type="button" data-value="flat">
+                Flat
+              </button>
+
+              <button class="effect-btn" type="button" data-value="soft-shadow">
+                Soft Shadow
+              </button>
+
+              <button class="effect-btn" type="button" data-value="strong-shadow">
+                Strong Shadow
+              </button>
+
+              <button class="effect-btn" type="button" data-value="glow">
+                Glow
+              </button>
+
+              <button class="effect-btn" type="button" data-value="neon-border">
+                Neon Border
+              </button>
+
+              <button class="effect-btn" type="button" data-value="frosted">
+                Frosted
+              </button>
+
+              <button class="effect-btn" type="button" data-value="gradient">
+                Gradient
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <div class="gradient-builder" id="gradientBuilder">
+          <div>
+            <h3>Custom Gradient</h3>
+            <p>Choose two colors and direction for card gradients.</p>
+          </div>
+
+          <div class="gradient-controls">
+            <div class="color-picker-box compact-picker">
+              <input type="color" id="gradientColorOnePicker" value="#9b5cff" />
+              <div>
+                <strong id="gradientColorOneValue">#9B5CFF</strong>
+                <span>Color 1</span>
+              </div>
+            </div>
+
+            <div class="color-picker-box compact-picker">
+              <input type="color" id="gradientColorTwoPicker" value="#050508" />
+              <div>
+                <strong id="gradientColorTwoValue">#050508</strong>
+                <span>Color 2</span>
+              </div>
+            </div>
+
+            <select id="gradientDirectionSelect" class="gradient-select">
+              <option value="135deg">Diagonal</option>
+              <option value="90deg">Left to Right</option>
+              <option value="180deg">Top to Bottom</option>
+              <option value="45deg">Reverse Diagonal</option>
+            </select>
+
+            <button class="primary-btn" type="button" id="applyGradientBtn">
+              Apply Gradient
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- CORNER STYLE -->
+      <article
+        class="custom-card realm-glass"
+        data-feature
+        data-search="corner radius rounded sharp smooth card shape border"
+      >
+        <div class="card-title-row">
+          <div>
+            <p class="realm-label">SHAPE</p>
+            <h2>Corner Style</h2>
+          </div>
+        </div>
+
+        <div class="option-list" data-setting="radius">
+          <button class="option-btn" type="button" data-value="sharp">
+            <span>Sharp</span>
+          </button>
+
+          <button class="option-btn" type="button" data-value="smooth">
+            <span>Smooth</span>
+          </button>
+
+          <button class="option-btn" type="button" data-value="round">
+            <span>Round</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- FONT SIZE -->
+      <article
+        class="custom-card realm-glass"
+        data-feature
+        data-search="font size text small default large readability"
+      >
+        <div class="card-title-row">
+          <div>
+            <p class="realm-label">TEXT</p>
+            <h2>Font Size</h2>
+          </div>
+        </div>
+
+        <div class="option-list" data-setting="fontSize">
+          <button class="option-btn" type="button" data-value="small">
+            <span>Small</span>
+          </button>
+
+          <button class="option-btn" type="button" data-value="default">
+            <span>Default</span>
+          </button>
+
+          <button class="option-btn" type="button" data-value="large">
+            <span>Large</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- LAYOUT -->
+      <article
+        class="custom-card realm-glass wide-card"
+        data-feature
+        data-search="layout grid list cinematic view spacing real different"
+      >
+        <div class="card-title-row">
+          <div>
+            <p class="realm-label">LAYOUT</p>
+            <h2>Content Layout</h2>
+          </div>
+        </div>
+
+        <p class="card-desc">
+          Grid, List, and Cinematic now look different in the real popup preview.
+        </p>
+
+        <div class="option-list layout-options" data-setting="layout">
+          <button class="option-btn" type="button" data-value="grid">
+            <i class="fa-solid fa-table-cells-large"></i>
+            <span>Grid</span>
+          </button>
+
+          <button class="option-btn" type="button" data-value="list">
+            <i class="fa-solid fa-list"></i>
+            <span>List</span>
+          </button>
+
+          <button class="option-btn" type="button" data-value="cinematic">
+            <i class="fa-solid fa-film"></i>
+            <span>Cinematic</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- ANIMATIONS -->
+      <article
+        class="custom-card realm-glass"
+        data-feature
+        data-search="animation motion hover transition movement reduce effects"
+      >
+        <div class="card-title-row">
+          <div>
+            <p class="realm-label">MOTION</p>
+            <h2>Animations</h2>
+          </div>
+        </div>
+
+        <div class="option-list" data-setting="animations">
+          <button class="option-btn" type="button" data-value="on">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>On</span>
+          </button>
+
+          <button class="option-btn" type="button" data-value="off">
+            <i class="fa-solid fa-ban"></i>
+            <span>Off</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- DENSITY -->
+      <article
+        class="custom-card realm-glass"
+        data-feature
+        data-search="density spacing comfortable compact relaxed padding"
+      >
+        <div class="card-title-row">
+          <div>
+            <p class="realm-label">SPACING</p>
+            <h2>Page Density</h2>
+          </div>
+        </div>
+
+        <div class="option-list" data-setting="density">
+          <button class="option-btn" type="button" data-value="compact">
+            <span>Compact</span>
+          </button>
+
+          <button class="option-btn" type="button" data-value="comfortable">
+            <span>Comfortable</span>
+          </button>
+
+          <button class="option-btn" type="button" data-value="relaxed">
+            <span>Relaxed</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- REAL POPUP STYLE LIVE PREVIEW -->
+      <article
+        class="custom-card realm-glass wide-card"
+        id="live-preview-section"
+        data-feature
+        data-search="preview live sample anime manga popup modal details effect tabs cards"
+      >
+        <div class="card-title-row">
+          <div>
+            <p class="realm-label">LIVE PREVIEW</p>
+            <h2>Anime/Manga Popup Preview</h2>
+          </div>
+
+          <span class="status-pill">Real effect</span>
+        </div>
+
+        <p class="card-desc">
+          This preview uses the same style as your Anime/Manga details popup, so users can
+          see how their theme actually affects modals, cards, tabs, buttons, and panels.
+        </p>
+
+        <div class="preview-modal-stage">
+          <div class="anime-details-modal-preview">
+            <div class="details-modal-box-preview">
+              <button class="details-close-preview" type="button" aria-label="Preview close button">
+                ×
+              </button>
+
+              <div class="details-content-preview">
+                <section class="details-hero-preview">
+                  <div class="details-poster-preview">
+                    <span>POSTER</span>
+                  </div>
+
+                  <div class="details-main-preview">
+                    <p class="details-kicker-preview">ANIME DETAILS PREVIEW</p>
+
+                    <h2 class="details-title-preview">Solo Leveling</h2>
+
+                    <p class="details-subtitle-preview">
+                      Action · Fantasy · 24 Episodes · Official Info Preview
+                    </p>
+
+                    <div class="details-stats-preview">
+                      <div class="details-stat-preview">
+                        <span>Score</span>
+                        <strong>8.7</strong>
+                      </div>
+
+                      <div class="details-stat-preview">
+                        <span>Status</span>
+                        <strong>Airing</strong>
+                      </div>
+
+                      <div class="details-stat-preview">
+                        <span>Rank</span>
+                        <strong>#12</strong>
+                      </div>
+                    </div>
+
+                    <div class="details-action-row-preview">
+                      <button class="details-action-btn-preview" type="button">
+                        + Watchlist
+                      </button>
+
+                      <button class="details-action-btn-preview second" type="button">
+                        Rate
+                      </button>
+
+                      <button class="details-action-btn-preview second" type="button">
+                        Review
+                      </button>
+                    </div>
+                  </div>
+                </section>
+
+                <div class="details-tabs-preview">
+                  <button class="details-tab-preview active-details-tab-preview" type="button">
+                    Overview
+                  </button>
+
+                  <button class="details-tab-preview" type="button">
+                    Characters
+                  </button>
+
+                  <button class="details-tab-preview" type="button">
+                    Staff
+                  </button>
+
+                  <button class="details-tab-preview" type="button">
+                    Reviews
+                  </button>
+                </div>
+
+                <section class="details-grid-preview">
+                  <div class="details-glass-card-preview">
+                    <h3>Synopsis</h3>
+                    <p>
+                      This is how anime and manga popups will look after the user applies
+                      colors, glow, blur, card effects, gradients, and layout settings.
+                    </p>
+                  </div>
+
+                  <div class="details-glass-card-preview">
+                    <h3>User Actions</h3>
+
+                    <div class="status-action-row-preview">
+                      <button class="details-status-btn-preview active-status-preview" type="button">
+                        Watching
+                      </button>
+
+                      <button class="details-status-btn-preview" type="button">
+                        Plan
+                      </button>
+
+                      <button class="details-status-btn-preview" type="button">
+                        Completed
+                      </button>
+                    </div>
+
+                    <textarea class="details-textarea-preview" placeholder="Write a review preview..."></textarea>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- TOAST -->
+  <div class="customize-toast" id="customizeToast">Saved</div>
+
+  <!-- GLOBAL THEME JS -->
+  <script src="../global-theme/global-theme.js"></script>
+
+  <!-- SHARED NAVBAR JS -->
+  <script src="../navigation-bar/navbar.js"></script>
+
+  <!-- CUSTOMIZE JS -->
+  <script src="./customize.js"></script>
+</body>
+</html>

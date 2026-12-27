@@ -1,0 +1,210 @@
+<!-- ================================
+     SHARED NAVBAR COMPONENT
+================================ -->
+<header class="navbar" id="realmNavbar">
+  <!-- LEFT NAV AREA -->
+  <div class="nav-left">
+    <a class="brand" href="#" data-route="home">REALM</a>
+
+    <nav class="nav-links">
+      <a href="#" data-route="posts" data-i18n="nav.posts">Posts</a>
+      <a href="#" data-route="threads" data-i18n="nav.threads">Threads</a>
+      <a href="#" data-route="anime" data-i18n="nav.anime">Anime</a>
+      <a href="#" data-route="manga" data-i18n="nav.manga">Manga</a>
+    </nav>
+  </div>
+
+  <!-- CENTER SEARCH BAR -->
+  <div class="nav-search">
+    <input
+      id="realmSearchInput"
+      type="search"
+      placeholder="Search REALM..."
+      data-i18n-placeholder="search.realm.placeholder"
+      autocomplete="off"
+    />
+
+    <button
+      class="nav-clear-btn"
+      id="realmSearchClearButton"
+      type="button"
+      aria-label="Clear search"
+      data-i18n-aria-label="search.clear"
+    >
+      ×
+    </button>
+
+    <button
+      class="nav-search-btn"
+      id="realmSearchButton"
+      type="button"
+      aria-label="Search"
+      data-i18n-aria-label="search.button"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M10.8 18.2a7.4 7.4 0 1 1 0-14.8 7.4 7.4 0 0 1 0 14.8Zm5.2-2.2 4.2 4.2"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <!-- RIGHT NAV ACTIONS -->
+  <div class="nav-actions">
+
+    <!-- NOTIFICATIONS BUTTON -->
+    <div class="notification-menu" id="notificationMenu">
+      <button
+        class="nav-icon-action notification-btn"
+        id="notificationButton"
+        type="button"
+        aria-label="Notifications"
+        title="Notifications"
+        data-i18n-aria-label="nav.notifications"
+      >
+        <span class="nav-action-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 22a2.7 2.7 0 0 0 2.65-2.2h-5.3A2.7 2.7 0 0 0 12 22Z" />
+            <path d="M18 16v-5.2a6 6 0 0 0-12 0V16l-1.4 1.7a.8.8 0 0 0 .62 1.3h13.56a.8.8 0 0 0 .62-1.3L18 16Z" />
+          </svg>
+
+          <span class="nav-badge hide" id="notificationBadge">0</span>
+        </span>
+      </button>
+
+      <!-- NOTIFICATION DROPDOWN -->
+      <section class="notification-dropdown" id="notificationDropdown">
+        <div class="notification-dropdown-head">
+          <div>
+            <strong>Notifications</strong>
+            <span id="notificationDropdownSubtitle">Updates from your activity</span>
+          </div>
+
+          <button class="mark-read-btn" id="markNotificationsReadBtn" type="button">
+            Mark read
+          </button>
+        </div>
+
+        <div class="notification-tabs">
+          <button
+            class="notification-tab active-notification-tab"
+            type="button"
+            data-notification-tab="all"
+          >
+            All
+          </button>
+
+          <button
+            class="notification-tab"
+            type="button"
+            data-notification-tab="requests"
+          >
+            Requests
+            <span class="mini-tab-badge hide" id="requestTabBadge">0</span>
+          </button>
+        </div>
+
+        <div class="notification-panel active-notification-panel" id="notificationAllPanel">
+          <div class="notification-list" id="notificationAllList"></div>
+        </div>
+
+        <div class="notification-panel" id="notificationRequestsPanel">
+          <div class="request-section">
+            <h4>Received requests</h4>
+            <div class="notification-list" id="receivedRequestsList"></div>
+          </div>
+
+          <div class="request-section">
+            <h4>Sent requests</h4>
+            <div class="notification-list" id="sentRequestsList"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MESSAGE BUTTON -->
+    <a
+      class="nav-icon-action message-btn"
+      id="messageButton"
+      href="#"
+      data-route="messages"
+      aria-label="Messages"
+      title="Messages"
+      data-i18n-aria-label="nav.messages"
+    >
+      <span class="nav-action-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21.5 3.2 2.9 10.7c-.75.3-.72 1.38.05 1.64l7.15 2.38 2.38 7.15c.26.77 1.34.8 1.64.05L21.8 3.6c.16-.38-.02-.56-.3-.4Z" />
+          <path d="M10.25 14.15 17.8 6.6" />
+        </svg>
+
+        <span class="nav-badge hide" id="messageBadge">0</span>
+      </span>
+    </a>
+
+    <!-- PROFILE BUTTON: RIGHTMOST -->
+    <div class="nav-profile-menu" id="navProfileMenu">
+      <button
+        class="profile-link"
+        id="profileDropdownButton"
+        type="button"
+        aria-label="Open profile menu"
+        title="Profile"
+        data-i18n-aria-label="nav.openProfileMenu"
+      >
+        <img
+          class="profile-icon hide"
+          id="navbarProfileImage"
+          src=""
+          alt="Profile"
+        />
+
+        <span class="profile-fallback show" id="navbarProfileFallback">U</span>
+      </button>
+
+      <div class="profile-dropdown" id="profileDropdown">
+        <a href="#" data-route="profile">
+          <span class="dropdown-icon">👤</span>
+          <b data-i18n="nav.userProfile">User Profile</b>
+        </a>
+
+        <a href="#" data-route="customize">
+          <span class="dropdown-icon">🎨</span>
+          <b data-i18n="nav.customize">Customize</b>
+        </a>
+
+        <a href="#" data-route="settings">
+          <span class="dropdown-icon">⚙</span>
+          <b data-i18n="nav.settings">Settings</b>
+        </a>
+
+        <button
+          class="profile-dropdown-action logout-dropdown-button"
+          id="navbarLogoutButton"
+          type="button"
+        >
+          <span class="dropdown-icon">↪</span>
+          <b data-i18n="nav.logout">Logout</b>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- LOGOUT CONFIRM POPUP -->
+<div class="navbar-logout-modal" id="navbarLogoutModal">
+  <div class="navbar-logout-box">
+    <h3>Logout?</h3>
+    <p>Are you sure you want to logout from this account?</p>
+
+    <div class="navbar-logout-actions">
+      <button class="logout-cancel-btn" id="cancelNavbarLogoutButton" type="button">
+        Cancel
+      </button>
+
+      <button class="logout-confirm-btn" id="confirmNavbarLogoutButton" type="button">
+        Logout
+      </button>
+    </div>
+  </div>
+</div>
